@@ -1,0 +1,11 @@
+10
+0 20.0 200 512 0 ubuntu:20.04 30.0 200 512 0 tensorflow/tensorflow:latest-gpu 25.0 200 512 0 python:3.9 35.0 200 512 0 nginx:latest
+1 25.0 300 768 0 ubuntu:20.04 40.0 300 768 0 tensorflow/tensorflow:latest-gpu 30.0 300 768 0 python:3.9 50.0 300 768 0 nginx:latest
+2 60.0 250 600 1 ubuntu:20.04 18.0 250 600 1 tensorflow/tensorflow:latest-gpu 55.0 250 600 0 python:3.9 80.0 250 600 0 nginx:latest
+3 35.0 200 1024 0 ubuntu:20.04 50.0 200 1024 0 tensorflow/tensorflow:latest-gpu 22.0 200 1024 0 python:3.9 45.0 200 1024 0 nginx:latest
+4 28.0 150 400 0 ubuntu:20.04 35.0 150 400 0 tensorflow/tensorflow:latest-gpu 32.0 150 400 0 python:3.9 15.0 150 400 0 nginx:latest
+5 22.0 250 600 0 ubuntu:20.04 38.0 250 600 0 tensorflow/tensorflow:latest-gpu 28.0 250 600 0 python:3.9 45.0 250 600 0 nginx:latest
+6 70.0 200 800 1 ubuntu:20.04 25.0 200 800 1 tensorflow/tensorflow:latest-gpu 65.0 200 800 0 python:3.9 95.0 200 800 0 nginx:latest
+7 45.0 180 500 0 ubuntu:20.04 28.0 180 500 0 tensorflow/tensorflow:latest-gpu 40.0 180 500 0 python:3.9 65.0 180 500 0 nginx:latest
+8 40.0 300 1200 0 ubuntu:20.04 55.0 300 1200 0 tensorflow/tensorflow:latest-gpu 18.0 300 1200 0 python:3.9 50.0 300 1200 0 nginx:latest
+9 15.0 100 300 0 ubuntu:20.04 25.0 100 300 0 tensorflow/tensorflow:latest-gpu 20.0 100 300 0 python:3.9 8.0 100 300 0 nginx:latest

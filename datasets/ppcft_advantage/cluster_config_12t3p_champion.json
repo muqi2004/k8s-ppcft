@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "champion-node",
+      "computePower": 115.0,
+      "cpuCapacity": 355,
+      "memoryCapacity": 710,
+      "gpuCapacity": 355,
+      "networkLatency": 0.09,
+      "networkBandwidth": 115000.0,
+      "description": "冠军节点"
+    },
+    {
+      "nodeId": "challenger-node", 
+      "computePower": 78.0,
+      "cpuCapacity": 335,
+      "memoryCapacity": 890,
+      "gpuCapacity": 335,
+      "networkLatency": 0.25,
+      "networkBandwidth": 78000.0,
+      "description": "挑战者节点"
+    },
+    {
+      "nodeId": "underdog-node",
+      "computePower": 48.0,
+      "cpuCapacity": 510,
+      "memoryCapacity": 1300,
+      "gpuCapacity": 510,
+      "networkLatency": 0.65,
+      "networkBandwidth": 48000.0,
+      "description": "黑马节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.09, 0.18],
+      [0.09, 0, 0.25],
+      [0.18, 0.25, 0]
+    ]
+  }
+}

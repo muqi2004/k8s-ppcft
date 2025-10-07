@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "nodeId": "super-tight",
+      "computePower": 300.0,
+      "cpuCapacity": 84,
+      "memoryCapacity": 168,
+      "gpuCapacity": 0,
+      "networkLatency": 0.001,
+      "networkBandwidth": 600000.0,
+      "description": "超级紧张节点"
+    },
+    {
+      "nodeId": "very-tight", 
+      "computePower": 180.0,
+      "cpuCapacity": 168,
+      "memoryCapacity": 336,
+      "gpuCapacity": 0,
+      "networkLatency": 0.008,
+      "networkBandwidth": 180000.0,
+      "description": "非常紧张节点"
+    },
+    {
+      "nodeId": "tight-node",
+      "computePower": 100.0,
+      "cpuCapacity": 252,
+      "memoryCapacity": 504,
+      "gpuCapacity": 0,
+      "networkLatency": 0.04,
+      "networkBandwidth": 100000.0,
+      "description": "紧张节点"
+    },
+    {
+      "nodeId": "constrained",
+      "computePower": 55.0,
+      "cpuCapacity": 378,
+      "memoryCapacity": 756,
+      "gpuCapacity": 0,
+      "networkLatency": 0.18,
+      "networkBandwidth": 55000.0,
+      "description": "受限节点"
+    },
+    {
+      "nodeId": "limited-node",
+      "computePower": 30.0,
+      "cpuCapacity": 560,
+      "memoryCapacity": 1120,
+      "gpuCapacity": 0,
+      "networkLatency": 0.8,
+      "networkBandwidth": 30000.0,
+      "description": "有限节点"
+    },
+    {
+      "nodeId": "backup-tight",
+      "computePower": 15.0,
+      "cpuCapacity": 840,
+      "memoryCapacity": 1680,
+      "gpuCapacity": 0,
+      "networkLatency": 3.5,
+      "networkBandwidth": 15000.0,
+      "description": "备用紧张节点"
+    },
+    {
+      "nodeId": "last-resort",
+      "computePower": 7.0,
+      "cpuCapacity": 1260,
+      "memoryCapacity": 2520,
+      "gpuCapacity": 0,
+      "networkLatency": 12.0,
+      "networkBandwidth": 7000.0,
+      "description": "最后手段节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.001, 0.002, 0.004, 0.008, 0.016, 0.032],
+      [0.001, 0, 0.008, 0.016, 0.032, 0.064, 0.128],
+      [0.002, 0.008, 0, 0.04, 0.08, 0.16, 0.32],
+      [0.004, 0.016, 0.04, 0, 0.18, 0.36, 0.72],
+      [0.008, 0.032, 0.08, 0.18, 0, 0.8, 1.6],
+      [0.016, 0.064, 0.16, 0.36, 0.8, 0, 3.5],
+      [0.032, 0.128, 0.32, 0.72, 1.6, 3.5, 0]
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "high-perf-node",
+      "computePower": 4.0,
+      "cpuCapacity": 600,
+      "memoryCapacity": 1800,
+      "gpuCapacity": 0,
+      "networkLatency": 5.0,
+      "networkBandwidth": 2000.0,
+      "description": "高性能但容量受限节点"
+    },
+    {
+      "nodeId": "gpu-node", 
+      "computePower": 2.5,
+      "cpuCapacity": 800,
+      "memoryCapacity": 2500,
+      "gpuCapacity": 2,
+      "networkLatency": 8.0,
+      "networkBandwidth": 1200.0,
+      "description": "GPU计算节点"
+    },
+    {
+      "nodeId": "balanced-node",
+      "computePower": 3.0,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 3000,
+      "gpuCapacity": 0,
+      "networkLatency": 6.0,
+      "networkBandwidth": 1500.0,
+      "description": "平衡型节点"
+    },
+    {
+      "nodeId": "low-power-node",
+      "computePower": 1.5,
+      "cpuCapacity": 1500,
+      "memoryCapacity": 4000,
+      "gpuCapacity": 0,
+      "networkLatency": 15.0,
+      "networkBandwidth": 800.0,
+      "description": "低功耗大容量节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 5, 8, 15],
+      [5, 0, 12, 20],
+      [8, 12, 0, 10],
+      [15, 20, 10, 0]
+    ]
+  }
+}

@@ -1,0 +1,48 @@
+% 简化版本 - 确保颜色正确显示
+% 在您的论文中使用前，请确保导言区包含以下包：
+% \usepackage{tikz}
+% \usepackage{xcolor}
+% \usepackage{graphicx}
+% \usetikzlibrary{patterns,arrows.meta}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.5\textwidth}{!}{
+\begin{tikzpicture}
+
+% 绘制坐标轴
+\draw[-{Stealth[length=2mm]}, thick] (0,0) -- (0,4) node[above] {Node};
+\draw[-{Stealth[length=2mm]}, thick] (0,0) -- (11,0) node[right] {Time};
+
+% 时间刻度
+\foreach \x in {0,2,4,6,8,10} {
+    \draw (\x,0) -- (\x,-0.1) node[below] {\x};
+}
+
+% 服务器标签
+\node[font=\small] at (-0.8,1) {$n_1$};
+\node[font=\small] at (-0.8,2) {$n_2$};
+\node[font=\small] at (-0.8,3) {$n_3$};
+
+% n1上的任务 - 浅蓝色填充
+\draw[draw, rectangle, fill=cyan!20] (0,0.6) rectangle (3,1.4);
+\node[font=\footnotesize] at (1.5,1) {$\tau_0$};
+
+% n2上的任务 - 浅蓝色填充
+\draw[draw, rectangle, fill=cyan!20] (3.5,1.6) rectangle (5,2.4);
+\node[font=\footnotesize] at (4.25,2) {$\tau_1$};
+
+% n3上的任务
+% τ2 - 浅蓝色填充
+\draw[draw, rectangle, fill=cyan!20] (5.3,2.6) rectangle (7,3.4);
+\node[font=\footnotesize] at (6.15,3) {$\tau_2$};
+
+% τ3 - 红色斜线填充
+\draw[draw, rectangle, pattern=north east lines, pattern color=red] (6.5,2.6) rectangle (8,3.4);
+\node[font=\footnotesize] at (7.25,3) {$\tau_3$};
+
+\end{tikzpicture}
+}
+\caption{Task Scheduling Gantt Chart with Different Fill Styles}
+\label{fig:gantt_chart}
+\end{figure}

@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "golden-ratio",
+      "computePower": 120.0,
+      "cpuCapacity": 342,
+      "memoryCapacity": 684,
+      "gpuCapacity": 342,
+      "networkLatency": 0.085,
+      "networkBandwidth": 120000.0,
+      "description": "黄金比例节点"
+    },
+    {
+      "nodeId": "harmony-point", 
+      "computePower": 82.0,
+      "cpuCapacity": 327,
+      "memoryCapacity": 870,
+      "gpuCapacity": 327,
+      "networkLatency": 0.22,
+      "networkBandwidth": 82000.0,
+      "description": "和谐点节点"
+    },
+    {
+      "nodeId": "balance-master",
+      "computePower": 52.0,
+      "cpuCapacity": 490,
+      "memoryCapacity": 1250,
+      "gpuCapacity": 490,
+      "networkLatency": 0.55,
+      "networkBandwidth": 52000.0,
+      "description": "平衡大师节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.085, 0.17],
+      [0.085, 0, 0.22],
+      [0.17, 0.22, 0]
+    ]
+  }
+}

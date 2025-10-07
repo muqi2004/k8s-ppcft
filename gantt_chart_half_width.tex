@@ -1,0 +1,106 @@
+\documentclass[conference]{IEEEtran}
+\usepackage{tikz}
+\usepackage{graphicx}
+\usetikzlibrary{positioning,arrows.meta,patterns}
+
+\begin{document}
+
+% 方法1：使用resizebox精确控制宽度为页面的一半
+\begin{figure}[htbp]
+\centering
+\resizebox{0.5\textwidth}{!}{
+\begin{tikzpicture}[
+    task/.style={draw, rectangle, minimum height=0.6cm, font=\footnotesize},
+    server/.style={font=\small},
+    axis/.style={-{Stealth[length=2mm]}, thick}
+]
+
+% 绘制坐标轴
+\draw[axis] (0,0) -- (0,6) node[above] {MEC Server};
+\draw[axis] (0,0) -- (19,0) node[right] {Time};
+
+% 时间刻度
+\foreach \x in {0,2,4,6,8,10,12,14,16,18} {
+    \draw (\x,0) -- (\x,-0.1) node[below] {\x};
+}
+
+% 服务器标签
+\node[server] at (-0.8,1) {$S_1$};
+\node[server] at (-0.8,2) {$S_2$};
+\node[server] at (-0.8,3) {$S_3$};
+\node[server] at (-0.8,4) {$S_4$};
+\node[server] at (-0.8,5) {$S_5$};
+
+% S1上的任务
+\draw[task] (0,0.7) rectangle (3,1.3) node[midway] {$v_2^1$};
+\node[below] at (1.5,0.7) {5};
+
+\draw[task] (3,0.7) rectangle (5,1.3) node[midway] {$v_2^2$};
+\node[below] at (4,0.7) {3};
+
+\draw[task] (9,0.7) rectangle (11,1.3) node[midway] {$v_1^5$};
+\node[below] at (10,0.7) {2};
+
+% S2上的任务
+\draw[task] (2,1.7) rectangle (4,2.3) node[midway] {$v_2^2$};
+\node[below] at (3,1.7) {2};
+
+\draw[task] (4,1.7) rectangle (8,2.3) node[midway] {$v_1^4$};
+\node[below] at (6,1.7) {4};
+
+\draw[task] (12,1.7) rectangle (16,2.3) node[midway] {$v_5^5$};
+\node[below] at (14,1.7) {4};
+
+% S3上的任务
+% 斜线填充区域（等待时间）
+\draw[pattern=north east lines] (2,2.7) rectangle (4,3.3);
+
+\draw[task] (4,2.7) rectangle (7,3.3) node[midway] {$v_2^3$};
+\node[below] at (5.5,2.7) {3};
+
+\draw[task] (7,2.7) rectangle (9,3.3) node[midway] {$v_1^3$};
+\node[below] at (8,2.7) {2};
+
+% 红色虚线箭头
+\draw[red, dashed, -{Stealth[length=2mm]}] (3,2.3) -- (3,2.7);
+
+% S4上的任务
+\draw[task] (0,3.7) rectangle (2,4.3) node[midway] {$v_1^1$};
+\node[below] at (1,3.7) {2};
+
+\draw[task] (11,3.7) rectangle (13,4.3) node[midway] {$v_1^6$};
+\node[below] at (12,3.7) {2};
+
+\draw[task] (13,3.7) rectangle (17,4.3) node[midway] {$v_1^7$};
+\node[below] at (15,3.7) {4};
+
+% S5上的任务
+\draw[task] (8,4.7) rectangle (12,5.3) node[midway] {$v_2^4$};
+\node[below] at (10,4.7) {4};
+
+\draw[task] (16,4.7) rectangle (18,5.3) node[midway] {$v_1^8$};
+\node[below] at (17,4.7) {2};
+
+\end{tikzpicture}
+}
+\caption{Task Scheduling Gantt Chart on MEC Servers}
+\label{fig:gantt_half_width}
+\end{figure}
+
+% 方法2：使用scalebox控制缩放
+\begin{figure}[htbp]
+\centering
+\scalebox{0.6}{
+\begin{tikzpicture}[
+    task/.style={draw, rectangle, minimum height=0.6cm, font=\footnotesize},
+    server/.style={font=\small},
+    axis/.style={-{Stealth[length=2mm]}, thick}
+]
+% ... (相同的tikz代码)
+\end{tikzpicture}
+}
+\caption{Alternative: Using scalebox}
+\label{fig:gantt_scaled}
+\end{figure}
+
+\end{document}

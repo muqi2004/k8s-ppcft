@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "ppcft-friendly",
+      "computePower": 100.0,
+      "cpuCapacity": 345,
+      "memoryCapacity": 690,
+      "gpuCapacity": 345,
+      "networkLatency": 0.12,
+      "networkBandwidth": 100000.0,
+      "description": "PPCFT友好节点"
+    },
+    {
+      "nodeId": "conflict-generator", 
+      "computePower": 70.0,
+      "cpuCapacity": 325,
+      "memoryCapacity": 980,
+      "gpuCapacity": 325,
+      "networkLatency": 0.35,
+      "networkBandwidth": 70000.0,
+      "description": "冲突生成节点"
+    },
+    {
+      "nodeId": "decision-maker",
+      "computePower": 40.0,
+      "cpuCapacity": 530,
+      "memoryCapacity": 1600,
+      "gpuCapacity": 530,
+      "networkLatency": 1.0,
+      "networkBandwidth": 40000.0,
+      "description": "决策制造节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.12, 0.25],
+      [0.12, 0, 0.35],
+      [0.25, 0.35, 0]
+    ]
+  }
+}

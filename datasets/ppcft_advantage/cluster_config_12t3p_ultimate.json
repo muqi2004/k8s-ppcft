@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "ppcft-supreme",
+      "computePower": 112.0,
+      "cpuCapacity": 358,
+      "memoryCapacity": 716,
+      "gpuCapacity": 358,
+      "networkLatency": 0.092,
+      "networkBandwidth": 112000.0,
+      "description": "PPCFT至上节点"
+    },
+    {
+      "nodeId": "balance-breaker", 
+      "computePower": 76.0,
+      "cpuCapacity": 338,
+      "memoryCapacity": 895,
+      "gpuCapacity": 338,
+      "networkLatency": 0.26,
+      "networkBandwidth": 76000.0,
+      "description": "平衡破坏者节点"
+    },
+    {
+      "nodeId": "conflict-amplifier",
+      "computePower": 46.0,
+      "cpuCapacity": 515,
+      "memoryCapacity": 1310,
+      "gpuCapacity": 515,
+      "networkLatency": 0.68,
+      "networkBandwidth": 46000.0,
+      "description": "冲突放大器节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.092, 0.184],
+      [0.092, 0, 0.26],
+      [0.184, 0.26, 0]
+    ]
+  }
+}

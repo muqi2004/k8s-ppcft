@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "peft-optimized-1",
+      "computePower": 150.0,
+      "cpuCapacity": 300,
+      "memoryCapacity": 600,
+      "gpuCapacity": 300,
+      "networkLatency": 3.0,
+      "networkBandwidth": 8000.0,
+      "description": "PEFT优化节点1 - 超高计算超差通信"
+    },
+    {
+      "nodeId": "peft-optimized-2", 
+      "computePower": 15.0,
+      "cpuCapacity": 270,
+      "memoryCapacity": 900,
+      "gpuCapacity": 270,
+      "networkLatency": 0.05,
+      "networkBandwidth": 300000.0,
+      "description": "PEFT优化节点2 - 超低计算超好通信"
+    },
+    {
+      "nodeId": "peft-optimized-3",
+      "computePower": 60.0,
+      "cpuCapacity": 580,
+      "memoryCapacity": 1160,
+      "gpuCapacity": 580,
+      "networkLatency": 0.8,
+      "networkBandwidth": 60000.0,
+      "description": "PEFT优化节点3 - 平衡但偏通信"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒) - PEFT优化",
+    "matrix": [
+      [0, 3.0, 3.8],
+      [3.0, 0, 0.05],
+      [3.8, 0.05, 0]
+    ]
+  }
+}

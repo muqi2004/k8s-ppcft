@@ -1,0 +1,86 @@
+{
+  "nodes": [
+    {
+      "nodeId": "apex-speed",
+      "computePower": 250.0,
+      "cpuCapacity": 85,
+      "memoryCapacity": 170,
+      "gpuCapacity": 0,
+      "networkLatency": 0.003,
+      "networkBandwidth": 500000.0,
+      "description": "顶点速度节点"
+    },
+    {
+      "nodeId": "ultra-power", 
+      "computePower": 140.0,
+      "cpuCapacity": 165,
+      "memoryCapacity": 330,
+      "gpuCapacity": 0,
+      "networkLatency": 0.015,
+      "networkBandwidth": 140000.0,
+      "description": "超级动力节点"
+    },
+    {
+      "nodeId": "mega-force",
+      "computePower": 80.0,
+      "cpuCapacity": 270,
+      "memoryCapacity": 540,
+      "gpuCapacity": 0,
+      "networkLatency": 0.06,
+      "networkBandwidth": 80000.0,
+      "description": "巨力节点"
+    },
+    {
+      "nodeId": "hyper-core",
+      "computePower": 45.0,
+      "cpuCapacity": 420,
+      "memoryCapacity": 840,
+      "gpuCapacity": 0,
+      "networkLatency": 0.25,
+      "networkBandwidth": 45000.0,
+      "description": "超核节点"
+    },
+    {
+      "nodeId": "turbo-engine",
+      "computePower": 25.0,
+      "cpuCapacity": 650,
+      "memoryCapacity": 1300,
+      "gpuCapacity": 0,
+      "networkLatency": 1.0,
+      "networkBandwidth": 25000.0,
+      "description": "涡轮引擎节点"
+    },
+    {
+      "nodeId": "power-plant",
+      "computePower": 12.0,
+      "cpuCapacity": 950,
+      "memoryCapacity": 1900,
+      "gpuCapacity": 0,
+      "networkLatency": 4.0,
+      "networkBandwidth": 12000.0,
+      "description": "发电厂节点"
+    },
+    {
+      "nodeId": "backup-station",
+      "computePower": 5.0,
+      "cpuCapacity": 1400,
+      "memoryCapacity": 2800,
+      "gpuCapacity": 0,
+      "networkLatency": 15.0,
+      "networkBandwidth": 5000.0,
+      "description": "备用站点节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.003, 0.006, 0.012, 0.025, 0.05, 0.1],
+      [0.003, 0, 0.015, 0.03, 0.06, 0.12, 0.24],
+      [0.006, 0.015, 0, 0.06, 0.12, 0.24, 0.48],
+      [0.012, 0.03, 0.06, 0, 0.25, 0.5, 1.0],
+      [0.025, 0.06, 0.12, 0.25, 0, 1.0, 2.0],
+      [0.05, 0.12, 0.24, 0.5, 1.0, 0, 4.0],
+      [0.1, 0.24, 0.48, 1.0, 2.0, 4.0, 0]
+    ]
+  }
+}

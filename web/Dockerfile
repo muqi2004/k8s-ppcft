@@ -1,4 +1,4 @@
-FROM node:16-alpine AS deps
+FROM node:18-alpine AS deps
 
 RUN apk update && \
     apk upgrade && \
@@ -6,15 +6,17 @@ RUN apk update && \
 
 WORKDIR /app
 COPY package.json yarn.lock ./
+ENV npm_config_disturl=https://npmmirror.com/mirrors/node
+RUN yarn config set registry https://registry.npmmirror.com
 RUN yarn install --frozen-lockfile
 
-FROM node:16-alpine AS builder
+FROM node:18-alpine AS builder
 WORKDIR /app
 COPY . .
 COPY --from=deps /app/node_modules ./node_modules
-RUN yarn build && yarn install --production --ignore-scripts --prefer-offline
+RUN rm -rf .nuxt && yarn build --legacy-peer-deps && yarn install --production --ignore-scripts --prefer-offline
 
-FROM node:16-alpine AS runner
+FROM node:18-alpine AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production
@@ -34,6 +36,9 @@ COPY --from=builder ./app/package.json ./
 COPY --from=builder ./app/node_modules ./node_modules/
 COPY --from=builder ./app/.nuxt ./.nuxt/
 COPY --from=builder ./app/static ./static/
+COPY --from=builder ./app/pages ./pages/
+COPY --from=builder ./app/components ./components/
+COPY --from=builder ./app/layouts ./layouts/
 
 USER nuxtjs
 

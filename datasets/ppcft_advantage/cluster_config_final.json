@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "turbo-limited",
+      "computePower": 20.0,
+      "cpuCapacity": 100,
+      "memoryCapacity": 200,
+      "gpuCapacity": 0,
+      "networkLatency": 0.2,
+      "networkBandwidth": 30000.0,
+      "description": "高速有限容量"
+    },
+    {
+      "nodeId": "steady-medium", 
+      "computePower": 6.0,
+      "cpuCapacity": 250,
+      "memoryCapacity": 500,
+      "gpuCapacity": 0,
+      "networkLatency": 2.0,
+      "networkBandwidth": 6000.0,
+      "description": "稳定中等性能"
+    },
+    {
+      "nodeId": "bulk-processor",
+      "computePower": 2.5,
+      "cpuCapacity": 600,
+      "memoryCapacity": 1200,
+      "gpuCapacity": 0,
+      "networkLatency": 8.0,
+      "networkBandwidth": 1500.0,
+      "description": "大批量处理器"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.2, 0.4],
+      [0.2, 0, 2.0],
+      [0.4, 2.0, 0]
+    ]
+  }
+}

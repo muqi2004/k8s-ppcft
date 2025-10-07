@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "perfect-balance",
+      "computePower": 125.0,
+      "cpuCapacity": 340,
+      "memoryCapacity": 680,
+      "gpuCapacity": 340,
+      "networkLatency": 0.08,
+      "networkBandwidth": 125000.0,
+      "description": "完美平衡节点"
+    },
+    {
+      "nodeId": "sweet-spot", 
+      "computePower": 85.0,
+      "cpuCapacity": 325,
+      "memoryCapacity": 850,
+      "gpuCapacity": 325,
+      "networkLatency": 0.2,
+      "networkBandwidth": 85000.0,
+      "description": "甜蜜点节点"
+    },
+    {
+      "nodeId": "ppcft-optimized",
+      "computePower": 55.0,
+      "cpuCapacity": 480,
+      "memoryCapacity": 1200,
+      "gpuCapacity": 480,
+      "networkLatency": 0.5,
+      "networkBandwidth": 55000.0,
+      "description": "PPCFT优化节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.08, 0.15],
+      [0.08, 0, 0.2],
+      [0.15, 0.2, 0]
+    ]
+  }
+}

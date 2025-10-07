@@ -1,0 +1,58 @@
+# HEFT调度器配置文件
+apiVersion: heft-scheduler/v1alpha1
+kind: HEFTSchedulerConfiguration
+
+# 服务器配置
+server:
+  port: 8080
+  logLevel: info
+
+# 调度配置
+scheduling:
+  # 是否启用两阶段调度
+  enableTwoStageScheduling: true
+  
+  # 调度间隔（秒）
+  schedulingInterval: 30
+  
+  # 最大批处理大小
+  maxBatchSize: 50
+  
+  # 是否考虑任务依赖关系
+  considerDependencies: true
+  
+  # 网络拓扑权重
+  networkTopologyWeight: 0.3
+  
+  # 负载均衡权重
+  loadBalanceWeight: 0.2
+
+# Kubernetes集群配置
+kubernetes:
+  # kubeconfig文件路径（可选，默认使用集群内配置）
+  kubeconfig: ""
+  
+  # 目标命名空间（可选，默认所有命名空间）
+  namespace: ""
+
+# HEFT算法参数
+heft:
+  # 默认任务计算成本
+  defaultTaskCost: 100.0
+  
+  # 默认网络延迟
+  defaultNetworkLatency: 5.0
+  
+  # 默认计算能力
+  defaultComputePower: 1.0
+  
+  # 默认截止时间（秒）
+  defaultDeadline: 300
+
+# 监控配置
+monitoring:
+  # 是否启用Prometheus指标
+  enableMetrics: true
+  
+  # 指标端口
+  metricsPort: 9090

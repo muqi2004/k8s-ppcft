@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "gradient-node-1",
+      "computePower": 110.0,
+      "cpuCapacity": 350,
+      "memoryCapacity": 700,
+      "gpuCapacity": 350,
+      "networkLatency": 0.095,
+      "networkBandwidth": 110000.0,
+      "description": "梯度节点1"
+    },
+    {
+      "nodeId": "gradient-node-2", 
+      "computePower": 75.0,
+      "cpuCapacity": 330,
+      "memoryCapacity": 880,
+      "gpuCapacity": 330,
+      "networkLatency": 0.28,
+      "networkBandwidth": 75000.0,
+      "description": "梯度节点2"
+    },
+    {
+      "nodeId": "gradient-node-3",
+      "computePower": 45.0,
+      "cpuCapacity": 500,
+      "memoryCapacity": 1280,
+      "gpuCapacity": 500,
+      "networkLatency": 0.7,
+      "networkBandwidth": 45000.0,
+      "description": "梯度节点3"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.095, 0.19],
+      [0.095, 0, 0.28],
+      [0.19, 0.28, 0]
+    ]
+  }
+}

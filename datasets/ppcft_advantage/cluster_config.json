@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "compute-node-0",
+      "computePower": 2.5,
+      "cpuCapacity": 1200,
+      "memoryCapacity": 2560,
+      "gpuCapacity": 0,
+      "networkLatency": 8.0,
+      "networkBandwidth": 1200.0,
+      "description": "平衡型计算节点"
+    },
+    {
+      "nodeId": "compute-node-1", 
+      "computePower": 2.8,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 3072,
+      "gpuCapacity": 1,
+      "networkLatency": 10.0,
+      "networkBandwidth": 1000.0,
+      "description": "GPU计算节点"
+    },
+    {
+      "nodeId": "compute-node-2",
+      "computePower": 3.2,
+      "cpuCapacity": 800,
+      "memoryCapacity": 4096,
+      "gpuCapacity": 0,
+      "networkLatency": 12.0,
+      "networkBandwidth": 800.0,
+      "description": "高性能但资源受限节点"
+    },
+    {
+      "nodeId": "compute-node-3",
+      "computePower": 2.0,
+      "cpuCapacity": 1500,
+      "memoryCapacity": 2048,
+      "gpuCapacity": 2,
+      "networkLatency": 6.0,
+      "networkBandwidth": 1500.0,
+      "description": "高带宽GPU节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 8, 10, 12],
+      [8, 0, 15, 18],
+      [10, 15, 0, 20],
+      [12, 18, 20, 0]
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "research-node-alpha",
+      "computePower": 140.0,
+      "cpuCapacity": 365,
+      "memoryCapacity": 730,
+      "gpuCapacity": 365,
+      "networkLatency": 0.05,
+      "networkBandwidth": 140000.0,
+      "description": "研究节点Alpha"
+    },
+    {
+      "nodeId": "research-node-beta", 
+      "computePower": 95.0,
+      "cpuCapacity": 345,
+      "memoryCapacity": 920,
+      "gpuCapacity": 345,
+      "networkLatency": 0.18,
+      "networkBandwidth": 95000.0,
+      "description": "研究节点Beta"
+    },
+    {
+      "nodeId": "research-node-gamma",
+      "computePower": 65.0,
+      "cpuCapacity": 500,
+      "memoryCapacity": 1300,
+      "gpuCapacity": 500,
+      "networkLatency": 0.45,
+      "networkBandwidth": 65000.0,
+      "description": "研究节点Gamma"
+    },
+    {
+      "nodeId": "research-node-delta",
+      "computePower": 40.0,
+      "cpuCapacity": 720,
+      "memoryCapacity": 1800,
+      "gpuCapacity": 720,
+      "networkLatency": 1.1,
+      "networkBandwidth": 40000.0,
+      "description": "研究节点Delta"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.05, 0.1, 0.2],
+      [0.05, 0, 0.18, 0.36],
+      [0.1, 0.18, 0, 0.45],
+      [0.2, 0.36, 0.45, 0]
+    ]
+  }
+}

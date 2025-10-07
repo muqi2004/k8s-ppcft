@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "nodeId": "tiny-fast",
+      "computePower": 150.0,
+      "cpuCapacity": 100,
+      "memoryCapacity": 200,
+      "gpuCapacity": 0,
+      "networkLatency": 0.01,
+      "networkBandwidth": 150000.0,
+      "description": "微小但超快节点"
+    },
+    {
+      "nodeId": "small-quick", 
+      "computePower": 80.0,
+      "cpuCapacity": 200,
+      "memoryCapacity": 400,
+      "gpuCapacity": 0,
+      "networkLatency": 0.05,
+      "networkBandwidth": 80000.0,
+      "description": "小型快速节点"
+    },
+    {
+      "nodeId": "medium-node",
+      "computePower": 45.0,
+      "cpuCapacity": 350,
+      "memoryCapacity": 700,
+      "gpuCapacity": 0,
+      "networkLatency": 0.2,
+      "networkBandwidth": 45000.0,
+      "description": "中等节点"
+    },
+    {
+      "nodeId": "large-slow",
+      "computePower": 20.0,
+      "cpuCapacity": 600,
+      "memoryCapacity": 1200,
+      "gpuCapacity": 0,
+      "networkLatency": 1.0,
+      "networkBandwidth": 20000.0,
+      "description": "大型慢速节点"
+    },
+    {
+      "nodeId": "huge-crawl",
+      "computePower": 8.0,
+      "cpuCapacity": 1200,
+      "memoryCapacity": 2400,
+      "gpuCapacity": 0,
+      "networkLatency": 5.0,
+      "networkBandwidth": 8000.0,
+      "description": "巨型爬行节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.01, 0.02, 0.05, 0.1],
+      [0.01, 0, 0.05, 0.1, 0.2],
+      [0.02, 0.05, 0, 0.2, 0.4],
+      [0.05, 0.1, 0.2, 0, 1.0],
+      [0.1, 0.2, 0.4, 1.0, 0]
+    ]
+  }
+}

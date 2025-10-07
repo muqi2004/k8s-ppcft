@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "ultra-fast-limited",
+      "computePower": 30.0,
+      "cpuCapacity": 70,
+      "memoryCapacity": 140,
+      "gpuCapacity": 0,
+      "networkLatency": 0.1,
+      "networkBandwidth": 80000.0,
+      "description": "超高性能有限容量"
+    },
+    {
+      "nodeId": "fast-balanced", 
+      "computePower": 10.0,
+      "cpuCapacity": 180,
+      "memoryCapacity": 360,
+      "gpuCapacity": 0,
+      "networkLatency": 0.8,
+      "networkBandwidth": 12000.0,
+      "description": "高性能平衡容量"
+    },
+    {
+      "nodeId": "moderate-spacious",
+      "computePower": 3.0,
+      "cpuCapacity": 400,
+      "memoryCapacity": 800,
+      "gpuCapacity": 0,
+      "networkLatency": 5.0,
+      "networkBandwidth": 2000.0,
+      "description": "中等性能大容量"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.1, 0.2],
+      [0.1, 0, 0.8],
+      [0.2, 0.8, 0]
+    ]
+  }
+}

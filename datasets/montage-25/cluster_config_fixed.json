@@ -1,0 +1,73 @@
+{
+  "nodes": [
+    {
+      "nodeId": "compute-node-1",
+      "computePower": 2.0,
+      "cpuCapacity": 800,
+      "memoryCapacity": 2048,
+      "gpuCapacity": 0,
+      "networkLatency": 2.0,
+      "networkBandwidth": 1000.0,
+      "description": "\u8ba1\u7b97\u8282\u70b91"
+    },
+    {
+      "nodeId": "compute-node-2",
+      "computePower": 1.8,
+      "cpuCapacity": 600,
+      "memoryCapacity": 1536,
+      "gpuCapacity": 0,
+      "networkLatency": 2.5,
+      "networkBandwidth": 800.0,
+      "description": "\u8ba1\u7b97\u8282\u70b92"
+    },
+    {
+      "nodeId": "memory-node",
+      "computePower": 1.5,
+      "cpuCapacity": 500,
+      "memoryCapacity": 4096,
+      "gpuCapacity": 0,
+      "networkLatency": 3.0,
+      "networkBandwidth": 600.0,
+      "description": "\u5927\u5185\u5b58\u8282\u70b9"
+    },
+    {
+      "nodeId": "fast-node",
+      "computePower": 2.5,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 1228,
+      "gpuCapacity": 0,
+      "networkLatency": 1.5,
+      "networkBandwidth": 1200.0,
+      "description": "\u9ad8\u6027\u80fd\u8282\u70b9"
+    }
+  ],
+  "networkMatrix": {
+    "description": "\u8282\u70b9\u95f4\u7f51\u7edc\u5ef6\u8fdf\u77e9\u9635 (\u6beb\u79d2)",
+    "matrix": [
+      [
+        0,
+        10,
+        12,
+        8
+      ],
+      [
+        10,
+        0,
+        11,
+        9
+      ],
+      [
+        12,
+        11,
+        0,
+        13
+      ],
+      [
+        8,
+        9,
+        13,
+        0
+      ]
+    ]
+  }
+}

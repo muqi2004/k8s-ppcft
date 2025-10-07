@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "nodeId": "conflict-prone",
+      "computePower": 100.0,
+      "cpuCapacity": 95,
+      "memoryCapacity": 190,
+      "gpuCapacity": 0,
+      "networkLatency": 0.1,
+      "networkBandwidth": 100000.0,
+      "description": "容易冲突的高性能节点"
+    },
+    {
+      "nodeId": "bottleneck-node", 
+      "computePower": 60.0,
+      "cpuCapacity": 280,
+      "memoryCapacity": 560,
+      "gpuCapacity": 0,
+      "networkLatency": 0.5,
+      "networkBandwidth": 20000.0,
+      "description": "瓶颈节点"
+    },
+    {
+      "nodeId": "resource-tight",
+      "computePower": 40.0,
+      "cpuCapacity": 450,
+      "memoryCapacity": 900,
+      "gpuCapacity": 0,
+      "networkLatency": 1.0,
+      "networkBandwidth": 15000.0,
+      "description": "资源紧张节点"
+    },
+    {
+      "nodeId": "comm-heavy",
+      "computePower": 25.0,
+      "cpuCapacity": 700,
+      "memoryCapacity": 1400,
+      "gpuCapacity": 0,
+      "networkLatency": 3.0,
+      "networkBandwidth": 8000.0,
+      "description": "通信密集节点"
+    },
+    {
+      "nodeId": "backup-node",
+      "computePower": 10.0,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 2000,
+      "gpuCapacity": 0,
+      "networkLatency": 10.0,
+      "networkBandwidth": 3000.0,
+      "description": "备用节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.1, 0.2, 0.4, 0.8],
+      [0.1, 0, 0.5, 1.0, 2.0],
+      [0.2, 0.5, 0, 1.0, 2.0],
+      [0.4, 1.0, 1.0, 0, 3.0],
+      [0.8, 2.0, 2.0, 3.0, 0]
+    ]
+  }
+}

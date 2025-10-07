@@ -37,6 +37,10 @@ const getTemplateEnv = (hostEnv) => {
 };
 
 export default {
+  // 配置为SPA模式，避免SSR问题
+  mode: 'spa',
+  ssr: false,
+  
   // Global page headers: https://go.nuxtjs.dev/config-head
   head: {
     titleTemplate: "%s - scheduler-simulator",

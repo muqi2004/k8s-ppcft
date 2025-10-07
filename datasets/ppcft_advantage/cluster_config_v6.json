@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "nodeId": "ultra-fast-tiny",
+      "computePower": 20.0,
+      "cpuCapacity": 100,
+      "memoryCapacity": 250,
+      "gpuCapacity": 0,
+      "networkLatency": 0.5,
+      "networkBandwidth": 20000.0,
+      "description": "超高性能极小容量节点"
+    },
+    {
+      "nodeId": "normal-node", 
+      "computePower": 1.0,
+      "cpuCapacity": 3000,
+      "memoryCapacity": 8000,
+      "gpuCapacity": 0,
+      "networkLatency": 50.0,
+      "networkBandwidth": 50.0,
+      "description": "普通性能大容量节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.5],
+      [0.5, 0]
+    ]
+  }
+}

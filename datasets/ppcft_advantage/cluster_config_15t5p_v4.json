@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "nodeId": "hyper-speed",
+      "computePower": 200.0,
+      "cpuCapacity": 85,
+      "memoryCapacity": 170,
+      "gpuCapacity": 0,
+      "networkLatency": 0.005,
+      "networkBandwidth": 500000.0,
+      "description": "超级速度节点"
+    },
+    {
+      "nodeId": "ultra-fast", 
+      "computePower": 80.0,
+      "cpuCapacity": 250,
+      "memoryCapacity": 500,
+      "gpuCapacity": 0,
+      "networkLatency": 0.05,
+      "networkBandwidth": 80000.0,
+      "description": "超快节点"
+    },
+    {
+      "nodeId": "high-perf",
+      "computePower": 35.0,
+      "cpuCapacity": 420,
+      "memoryCapacity": 840,
+      "gpuCapacity": 0,
+      "networkLatency": 0.3,
+      "networkBandwidth": 35000.0,
+      "description": "高性能节点"
+    },
+    {
+      "nodeId": "balanced-node",
+      "computePower": 15.0,
+      "cpuCapacity": 650,
+      "memoryCapacity": 1300,
+      "gpuCapacity": 0,
+      "networkLatency": 1.5,
+      "networkBandwidth": 15000.0,
+      "description": "平衡节点"
+    },
+    {
+      "nodeId": "bulk-node",
+      "computePower": 6.0,
+      "cpuCapacity": 1200,
+      "memoryCapacity": 2400,
+      "gpuCapacity": 0,
+      "networkLatency": 8.0,
+      "networkBandwidth": 6000.0,
+      "description": "批量节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.005, 0.01, 0.02, 0.04],
+      [0.005, 0, 0.05, 0.1, 0.2],
+      [0.01, 0.05, 0, 0.3, 0.6],
+      [0.02, 0.1, 0.3, 0, 1.5],
+      [0.04, 0.2, 0.6, 1.5, 0]
+    ]
+  }
+}

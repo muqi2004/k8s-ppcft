@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "nodeId": "quantum-speed",
+      "computePower": 120.0,
+      "cpuCapacity": 90,
+      "memoryCapacity": 180,
+      "gpuCapacity": 0,
+      "networkLatency": 0.01,
+      "networkBandwidth": 300000.0,
+      "description": "量子速度节点"
+    },
+    {
+      "nodeId": "plasma-power", 
+      "computePower": 50.0,
+      "cpuCapacity": 280,
+      "memoryCapacity": 560,
+      "gpuCapacity": 0,
+      "networkLatency": 0.08,
+      "networkBandwidth": 50000.0,
+      "description": "等离子动力节点"
+    },
+    {
+      "nodeId": "fusion-core",
+      "computePower": 25.0,
+      "cpuCapacity": 450,
+      "memoryCapacity": 900,
+      "gpuCapacity": 0,
+      "networkLatency": 0.4,
+      "networkBandwidth": 25000.0,
+      "description": "聚变核心节点"
+    },
+    {
+      "nodeId": "steady-engine",
+      "computePower": 12.0,
+      "cpuCapacity": 700,
+      "memoryCapacity": 1400,
+      "gpuCapacity": 0,
+      "networkLatency": 2.0,
+      "networkBandwidth": 12000.0,
+      "description": "稳定引擎节点"
+    },
+    {
+      "nodeId": "massive-storage",
+      "computePower": 4.0,
+      "cpuCapacity": 1500,
+      "memoryCapacity": 3000,
+      "gpuCapacity": 0,
+      "networkLatency": 10.0,
+      "networkBandwidth": 4000.0,
+      "description": "大容量存储节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.01, 0.02, 0.04, 0.08],
+      [0.01, 0, 0.08, 0.16, 0.32],
+      [0.02, 0.08, 0, 0.4, 0.8],
+      [0.04, 0.16, 0.4, 0, 2.0],
+      [0.08, 0.32, 0.8, 2.0, 0]
+    ]
+  }
+}

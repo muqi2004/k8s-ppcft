@@ -17,6 +17,7 @@ import (
 	"sigs.k8s.io/kube-scheduler-simulator/simulator/scheduler/config"
 	schedulingresultstore "sigs.k8s.io/kube-scheduler-simulator/simulator/scheduler/plugin/resultstore"
 	"sigs.k8s.io/kube-scheduler-simulator/simulator/scheduler/storereflector"
+	"sigs.k8s.io/kube-scheduler-simulator/simulator/scheduler/plugin/heft"
 )
 
 // ResultStoreKey represents key name of plugins results on sharedstore.
@@ -39,6 +40,7 @@ func NewRegistry(sharedStore storereflector.Reflector, cfg *schedulerConfig.Kube
 func newPluginFactories(store *schedulingresultstore.Store, pluginExtenders map[string]PluginExtenderInitializer) (map[string]schedulerRuntime.PluginFactory, error) {
 	intreeRegistries := config.InTreeRegistries()
 	outoftreeRegistries := config.OutOfTreeRegistries()
+	outoftreeRegistries["HEFT"] = heft.New
 	pls, err := config.RegisteredMultiPointPluginNames()
 	if err != nil {
 		return nil, xerrors.Errorf("failed to get registered plugin names: %w", err)

@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "reverse-node-1",
+      "computePower": 100.0,
+      "cpuCapacity": 320,
+      "memoryCapacity": 640,
+      "gpuCapacity": 320,
+      "networkLatency": 2.0,
+      "networkBandwidth": 10000.0,
+      "description": "高计算低通信节点"
+    },
+    {
+      "nodeId": "reverse-node-2", 
+      "computePower": 20.0,
+      "cpuCapacity": 280,
+      "memoryCapacity": 800,
+      "gpuCapacity": 280,
+      "networkLatency": 0.1,
+      "networkBandwidth": 200000.0,
+      "description": "低计算高通信节点"
+    },
+    {
+      "nodeId": "reverse-node-3",
+      "computePower": 50.0,
+      "cpuCapacity": 600,
+      "memoryCapacity": 1200,
+      "gpuCapacity": 600,
+      "networkLatency": 0.5,
+      "networkBandwidth": 50000.0,
+      "description": "平衡节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒) - 反向优化",
+    "matrix": [
+      [0, 2.0, 2.5],
+      [2.0, 0, 0.1],
+      [2.5, 0.1, 0]
+    ]
+  }
+}

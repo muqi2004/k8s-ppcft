@@ -1,0 +1,578 @@
+\documentclass[conference]{IEEEtran}
+\IEEEoverridecommandlockouts
+% The preceding line is only needed to identify funding in the first footnote. If that is unneeded, please comment it out.
+%Template version as of 6/27/2024
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{tabularx} 
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{tikz}
+\usepackage{algpseudocode}
+\usetikzlibrary{shapes,arrows.meta,positioning,fit}
+\usepackage{amsmath}
+\usepackage{booktabs}
+\usetikzlibrary{arrows.meta, positioning}
+\def\BibTeX{{\rm B\kern-.05em{\sc i\kern-.025em b}\kern-.08em
+    T\kern-.1667em\lower.7ex\hbox{E}\kern-.125emX}}
+\begin{document}
+
+\title{Finish-Time Prediction–Based Scheduling of DAG Workflows in Heterogeneous Kubernetes Clusters\\
+% {\footnotesize \textsuperscript{*}Note: Sub-titles are not captured for https://ieeexplore.ieee.org  and should not be used}
+\thanks{Identify applicable funding agency here. If none, delete this.}
+}
+
+\author{\IEEEauthorblockN{1\textsuperscript{st} Zhiqi Yan}
+\IEEEauthorblockA{\textit{College of Computer Science and Electronic Engineering} \\
+\textit{Hunan University}\\
+Hunan,China\\
+y202208010605@hnu.edu.cn}
+\and
+\IEEEauthorblockN{2\textsuperscript{nd} Fanhao Zhou}
+\IEEEauthorblockA{\textit{College of Computer Science and Electronic Engineering} \\
+\textit{Hunan University}\\
+Hunan,China\\
+}
+\and
+}
+
+\maketitle
+
+\begin{abstract}
+In edge-computing and cloud-native environments, classical list-based heterogeneous scheduling heuristics (e.g., HEFT, PEFT) have demonstrated effectiveness for static DAG workflows, but they are not designed to predict parallel conflicts or dynamically adapt finish-time costs when multiple tasks compete for shared resources. Meanwhile, mainstream Kubernetes and its derivative workflow engines (e.g., Argo, Kubeflow Pipelines, Volcano) provide only resource-centric or priority-based policies and lack DAG scheduling algorithms that explicitly model conflict-aware finish times. To address these limitations, we propose PPCFT (Prediction-based Parallel Conflict-aware Finish Time), a novel scheduling algorithm that integrates historical task statistics with online contention estimation to predict per-task finish times across heterogeneous nodes while accounting for parallel conflict costs. PPCFT constructs a conflict-aware cost matrix (CCM) to dynamically evaluate earliest finish times and prioritizes tasks on the critical path while opportunistically packing non-critical tasks to improve overall cluster utilization without prolonging the critical path. We implement PPCFT as a Kubernetes-compatible scheduler extension and evaluate it on representative real and synthetic DAG workloads in heterogeneous clusters. Experimental evaluation demonstrates that the proposed method achieves noticeable improvements in workflow makespan, scheduling stability, and resource utilization compared with default Kubernetes scheduling and classic list-based heuristics. These findings demonstrate that conflict-aware finish-time prediction can effectively bridge the gap between theoretical heterogeneous scheduling and practical cloud-native orchestration.lack
+\end{abstract}
+
+\begin{IEEEkeywords}
+Edge Computing, Kubernetes, Distributed Systems, DAG Scheduling, Heterogeneous Clusters
+\end{IEEEkeywords}
+\section{Introduction} 
+With the rapid development of cloud computing, edge computing, and high-performance computing, especially with the widespread adoption of deep learning and the Internet of Things (IoT), modern applications have raised extremely high demands on the real-time nature and efficiency of computational resources. In these applications, large-scale data processing, real-time responsiveness, and high throughput have become core requirements. Cloud computing provides the powerful computational capabilities to meet these demands, while edge computing optimizes resource utilization by distributing computing tasks closer to the users at the network edge, effectively reducing latency. However, the development of these technologies has also brought new challenges, particularly in how to efficiently schedule computational resources to handle diverse computational tasks.
+
+In this context, container technology has emerged. Containers package applications and their dependencies into lightweight, portable units, solving the problems of application consistency and deployment efficiency. This technology has become widely used in microservice architectures and large-scale cloud-native applications. Compared to traditional virtualization technologies, containers offer faster startup times, higher resource utilization, and better scalability, making them a core component of modern cloud computing platforms.
+
+However, as the scale of container deployments grows rapidly, manual management becomes extremely difficult. Kubernetes, as the de facto standard in container orchestration, has emerged to address this issue. Kubernetes provides automated deployment, scaling, and management mechanisms, greatly enhancing the operational efficiency and high availability of large-scale container clusters. It has become a cornerstone technology in the cloud-native era. The Kubernetes scheduler is responsible for allocating tasks across the nodes in the cluster based on resource requirements and task priorities, enabling the container cluster to flexibly adapt to varying workloads.
+
+Despite its excellent performance in automation and elastic scaling, the default Kubernetes scheduler still faces significant limitations in complex scenarios such as high-performance computing and deep learning. First, the scheduler primarily makes decisions based on static resource requirements (e.g., CPU, memory) without considering the dependencies between tasks. This design may result in an illogical execution order for tasks, and in some cases, tasks may be executed prematurely when their dependencies are not met, leading to task failures. Secondly, Kubernetes struggles with the scheduling of heterogeneous computing resources (such as GPUs and FPGAs), leading to resource waste and uneven utilization of critical computational resources. In deep learning tasks, for example, the computational power of GPUs far exceeds that of CPUs, but Kubernetes does not effectively manage and schedule resources like GPUs with the required granularity, resulting in inefficient resource usage.
+
+More fundamentally, the default Kubernetes scheduler lacks global awareness of task dependencies and resource conflicts. For complex workflows, the dependencies between tasks and resource competition often lead to a decline in scheduling performance. Especially in dynamic environments, task loads and resource availability may change at any time, yet the existing scheduler does not fully consider the impact of these variations. As a result, the default Kubernetes scheduler struggles to optimize the overall efficiency of the cluster when facing high concurrency and complex task scheduling.
+
+To address these issues, this paper proposes a Prediction-based Parallel Conflict-aware Finished Time Scheduling Algorithm (PPCFT). The innovation of this algorithm lies in dynamically modeling task execution costs and resource competition relationships by constructing a Cost Prediction Matrix (CPM) and a Conflict-Aware Cost Matrix (CCM). PPCFT not only optimizes the scheduling order based on task dependencies to reduce scheduling failures caused by dependency conflicts, but also achieves more balanced load distribution in heterogeneous resource environments, significantly improving task execution efficiency and resource utilization. In particular, PPCFT predicts conflicts between tasks and dynamically adjusts the scheduling strategy, preventing excessive competition and waste of resources.
+
+The algorithm can be seamlessly integrated with existing resource management platforms (such as Kubernetes), leveraging the platform's APIs and resource scheduling mechanisms to achieve efficient task scheduling across the cluster. Through this integration, PPCFT further improves task execution efficiency, optimizes resource utilization, reduces task completion times, and enhances the overall performance of the cluster in practical applications.
+
+The remainder of this paper is organized as follows. Section II reviews related work on heterogeneous processor scheduling and task scheduling in Kubernetes environments. Section III presents the scheduling model, including formal representations of DAG task graphs, heterogeneous processor modeling, methods for measuring computation and communication costs, and key scheduling constraints. Section IV details the PPCFT algorithm, covering task priority computation, processor selection, and scheduling decision mechanisms. Section V evaluates the proposed algorithm on a Kubernetes-based heterogeneous cluster using multiple representative DAG\cite{b1} task graphs, demonstrating its advantages in scheduling efficiency and adaptability. Finally, Section VI concludes the paper and discusses potential directions for future research.
+\section{Related Works and Motivation}
+\subsection{Concepts of Pod, Node, and Scheduler}
+Pod: In Kubernetes, a Pod is the basic unit for running application containers. A Pod can contain one or more containers that share networking, storage, and the runtime environment. Each Pod has an IP address and a unique identifier. The scheduler assigns the Pod to an appropriate node to meet the resource requirements and operational constraints of the application.
+
+Node: A Node is a computing unit in a Kubernetes cluster, typically a physical machine or a virtual machine. Each Node runs components such as kubelet and kube-proxy, where kubelet manages the lifecycle of Pods, and kube-proxy handles the network proxying for services.
+
+The Kubernetes scheduler evaluates the resource status of each node (such as CPU usage, available memory, etc.) to decide which node the Pod should be scheduled to. The resource capacity of the node is one of the key factors in the scheduling decision.
+
+Scheduler: In Kubernetes, the scheduler is responsible for assigning unscheduled Pods to appropriate nodes within the cluster. The scheduler makes its decision based on the Pod's resource requests, the node's resource availability, scheduling policies, and other constraints. The scheduler plays a critical role throughout the scheduling process, as it must assess the resource utilization of each node and ensure that Pods are scheduled to the most suitable nodes to meet their computational and storage needs.
+\begin{figure}[htbp]
+\centerline{\includegraphics[width=0.45\textwidth]{Kubernetes_Overall_Architecture.png}}
+\caption{The Overall Architecture of Kubernetes}
+\label{fig1}
+\end{figure}
+\subsection{Kubernetes Overall Architecture}
+Kubernetes adopts a master–worker architecture that consists of a control plane and a set of worker nodes. These two parts cooperate to provide automated deployment, elastic scaling, and lifecycle management of containerized applications. The overall architecture is shown in fig\ref{fig1}.
+
+The control plane manages the cluster globally and acts as the core of Kubernetes. Its main components include the API Server, etcd, Controller Manager, and Scheduler. The API Server offers a unified RESTful interface and serves as the communication hub between users, cluster states, and internal modules. The etcd service is a distributed key–value store that persists cluster metadata and guarantees data consistency and fault tolerance. The Controller Manager maintains the desired state of cluster objects, for example by triggering replica migration or task rescheduling when node failures occur. The Scheduler selects suitable nodes for unscheduled Pods by evaluating resource availability, affinity constraints, and load-balancing policies to optimize resource allocation.
+
+The worker nodes provide the actual computing resources for running containerized workloads. Each node typically hosts kubelet, kube-proxy, and a container runtime such as Docker or containerd. The kubelet communicates with the API Server to apply scheduling decisions and manages the lifecycle of Pods on the node. The kube-proxy enables service discovery and network load balancing, allowing Pods across different nodes to communicate efficiently. The container runtime is responsible for creating, starting, and isolating containers.
+
+The control plane and worker nodes remain synchronized through the API Server. When a scheduling request arrives, the Scheduler reads the latest resource status from etcd and selects a target node. The kubelet on that node then launches the Pod. This modular and layered design gives Kubernetes high scalability and fault tolerance. It also provides flexible interfaces for custom scheduling strategies, offering a practical foundation for integrating the PPCFT algorithm proposed in this paper into heterogeneous computing clusters.
+
+\subsection{List-Based Scheduling Algorithms for Heterogeneous Systems}
+In heterogeneous computing systems, task scheduling has become a research focus due to the computational complexity of the problem and the dynamic nature of the resource environment. The core objective of task scheduling is to map interdependent tasks onto heterogeneous computing resources in a way that minimizes the overall execution time (makespan) of the task graph while maximizing system resource utilization. To address this challenge, various heuristic methods have been proposed, which can be broadly categorized into three types: clustering-based heuristics \cite{b2}\cite{b3}\cite{b4}, replication-based heuristics \cite{b5}, and list-based scheduling algorithms \cite{b6}\cite{b7}\cite{b8}\cite{b9}\cite{b10}\cite{b11}\cite{b12}\cite{b13}\cite{b14}\cite{b15}. Among these, list-based scheduling algorithms have attracted considerable attention due to their relatively low computational complexity and high-quality scheduling results. This work focuses on three representative list-based scheduling algorithms: HEFT \cite{b6}, PEFT \cite{b7}, and IPPOSS \cite{b9}.
+
+The Heterogeneous Earliest Finish Time (HEFT) \cite{b6}algorithm is one of the most widely used DAG scheduling methods. HEFT computes the upward rank of each task to determine its scheduling priority based on the length of the critical path in the task graph. During processor selection, tasks are assigned to the processor that can achieve the earliest finish time (EFT). The time complexity of HEFT is $O(p\cdot n^2)$, where n is the number of tasks and p is the number of processors. HEFT is simple and efficient, typically producing high-quality schedules with reasonable computational overhead. However, since HEFT only considers the current task’s scheduling decision without global optimization, it may fail to achieve the optimal schedule for complex task graphs.
+
+The Predict Earliest Finish Time (PEFT)\cite{b7} algorithm builds on HEFT by introducing a prediction mechanism to further enhance scheduling accuracy. PEFT constructs an Optimistic Cost Table (OCT) to estimate the minimal possible finish time of each task on different processors. This allows the algorithm to anticipate future resource usage and make better processor assignment decisions. While maintaining the same time complexity $O(p\cdot n^2)$ as HEFT, PEFT achieves improved scheduling performance in environments with complex resource distributions. Nevertheless, PEFT’s priority calculation may insufficiently consider the task’s own computation time, which can lead to less accurate ordering in the predicted task list.
+ 
+The Improved Predict Priority and Optimistic Processor Selection Scheduling (IPPOSS)\cite{b9} algorithm further refines the prediction mechanism based on the PEFT framework. IPPOSS introduces the Improved Predict Cost Matrix (IPCM) to provide a more precise cost evaluation during task ordering and processor selection, reducing the impact of parallel task conflicts and prediction errors. With these improvements, IPPOSS maintains a time complexity of $O(p\cdot n^2)$ while achieving more stable and near-globally optimal scheduling results in scenarios with high task concurrency and intense resource contention.
+
+\subsection{Motivation}
+Based on the above analysis, existing list-based scheduling algorithms for heterogeneous systems still exhibit significant limitations when handling dynamic workloads, high concurrency, and heterogeneous resources. Although HEFT achieves high execution efficiency in static DAG scheduling, it only considers the optimal finish time of the current task and ignores potential parallel conflicts between tasks, which can lead to resource contention and task delays under high-concurrency conditions. PEFT mitigates this issue to some extent by introducing a finish-time prediction mechanism; however, its prediction process does not adequately account for the task's own computation time and resource conflicts, and in environments with dynamically changing workloads, prediction errors may accumulate and adversely affect overall scheduling performance. IPPOSS improves conflict awareness but lacks conflict prediction capability, making it difficult to ensure stable scheduling and high resource utilization in complex heterogeneous clusters.
+
+In the context of Kubernetes heterogeneous clusters, a scheduler not only needs to handle task dependencies and heterogeneous node performance but also must cope with node elasticity, concurrent task execution, and dynamic resource fluctuations that lead to complex conflicts. In such environments, traditional scheduling algorithms struggle to fully utilize resources, resulting in prolonged task completion times and reduced system throughput and stability. Therefore, it is necessary to develop a scheduling strategy that maintains low computational complexity while simultaneously considering task dependencies, node heterogeneity, and potential future parallel conflicts, in order to improve scheduling efficiency and overall system performance.
+
+Based on this analysis, this paper proposes the Prediction-based Parallel Conflict-aware Finish Time (PPCFT) algorithm. The algorithm constructs a Cost Prediction Matrix (CPM) and a Conflict-aware Cost Matrix (CCM) to predict and dynamically adjust potential parallel conflicts among tasks during the scheduling process. PPCFT enables efficient task allocation in Kubernetes heterogeneous clusters, inheriting the low computational complexity advantage of list-based scheduling while integrating prediction and conflict-aware strategies. As a result, it minimizes task completion time under dynamic and high-concurrency conditions, and significantly enhances system resource utilization and scheduling stability.
+
+\begin{table}[htbp]
+\caption{Symbol Explanation Table}
+\begin{center}
+\setlength{\tabcolsep}{6pt} % 调整列间距
+\begin{tabularx}{0.48\textwidth}{lX}
+\toprule
+\textbf{Symbol} & \textbf{Description} \\
+\midrule
+$G=(V,E)$ & Directed Acyclic Graph (DAG), with tasks $V$ and precedence edges $E$ \\
+$\tau_u,\tau_v$ & Task $u$ and task $v$ in the DAG \\
+$\tau_{\text{in}},\tau_{\text{exit}}$ & Entry task and exit task of the DAG \\
+$\delta_{u,v}$ & Data volume transferred from $\tau_u$ to $\tau_v$ \\
+$N=\{n_1,n_2,\dots,n_m\}$ & Set of heterogeneous nodes in the cluster \\
+$\mathcal{C}_i$ & Resource capacity vector of node $n_i$, including CPU cores, memory, GPUs \\
+$p_i$ & Processing capability factor of node $n_i$ \\
+$L_u$ & Workload of task $\tau_u$ (e.g., required CPU cycles) \\
+$R_u=(r_u^{cpu},r_u^{mem},r_u^{gpu})$ & Resource request vector of task $\tau_u$ \\
+$\tilde{w}_{u,i}$ & Baseline execution time of $\tau_u$ on node $n_i$ \\
+$c_{u,v}^{i,j}$ & Communication time between $\tau_u$ on $n_i$ and $\tau_v$ on $n_j$ \\
+$b_{i,j}$ & Available bandwidth between nodes $n_i$ and $n_j$ \\
+$\ell_{i,j}$ & Latency between nodes $n_i$ and $n_j$ \\
+$s_u, f_u$ & Start time and finish time of task $\tau_u$ \\
+$C_{\max}$ & Makespan of the workflow (overall completion time) \\
+$CPM(\tau_u,n_i)$ & Cost Prediction Matrix value of $\tau_u$ on node $n_i$ \\
+$HCPM(\tau_u,n_i)$ & Historical Cost Prediction Matrix value of $\tau_u$ on node $n_i$ \\
+$CCM(\tau_u,n_i)$ & Conflict-aware Cost Matrix value of $\tau_u$ on node $n_i$ \\
+$EFT_{CCM}(\tau_u,n_i)$ & Earliest Finish Time of $\tau_u$ on node $n_i$ considering CCM \\
+$\operatorname{rank}(\tau_u)$ & Priority value of task $\tau_u$ (based on CPM harmonic mean) \\
+$x_{u,i}$ & Binary variable, 1 if $\tau_u$ is assigned to node $n_i$, 0 otherwise \\
+$A_i(t)$ & Set of tasks running on node $n_i$ at time $t$ \\
+\bottomrule
+\end{tabularx}
+\end{center}
+\label{table1}
+\end{table}
+
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}[
+    ->, 
+    >=Stealth, 
+    node distance=1.5cm and 1.5cm,
+    task/.style={circle, draw, minimum size=8mm, inner sep=0pt, font=\small, fill=white},
+    edgelabel/.style={font=\scriptsize, fill=white, inner sep=1pt, midway, sloped}
+]
+
+% 第1层：根节点
+\node[task] (n0) at (6,8) {0};
+
+% 第2层：3个主分支
+\node[task] (n1) at (3,6) {1};
+\node[task] (n2) at (6,6) {2};
+\node[task] (n3) at (9,6) {3};
+
+% 第3层：9个子节点，每个分支3个
+\node[task] (n4) at (2,4) {4};
+\node[task] (n5) at (3,4) {5};
+\node[task] (n6) at (4,4) {6};
+
+\node[task] (n7) at (5,4) {7};
+\node[task] (n8) at (6,4) {8};
+\node[task] (n9) at (7,4) {9};
+
+\node[task] (n10) at (8,4) {10};
+\node[task] (n11) at (9,4) {11};
+\node[task] (n12) at (10,4) {12};
+
+% 第4层：中间节点
+\node[task] (n13) at (2,2) {13};
+
+% 第5层：汇聚节点
+\node[task] (n14) at (6,0) {14};
+
+% 边定义 - 第1层到第2层
+\draw (n0) -- (n1) node[edgelabel] {38};
+\draw (n0) -- (n2) node[edgelabel] {32};
+\draw (n0) -- (n3) node[edgelabel] {40};
+
+% 边定义 - 第2层到第3层
+\draw (n1) -- (n4) node[edgelabel] {37};
+\draw (n1) -- (n5) node[edgelabel] {33};
+\draw (n1) -- (n6) node[edgelabel] {34};
+
+\draw (n2) -- (n7) node[edgelabel] {39};
+\draw (n2) -- (n8) node[edgelabel] {41};
+\draw (n2) -- (n9) node[edgelabel] {43};
+
+\draw (n3) -- (n10) node[edgelabel] {38};
+\draw (n3) -- (n11) node[edgelabel] {40};
+\draw (n3) -- (n12) node[edgelabel] {34};
+
+% 边定义 - 第3层到第4层
+\draw (n4) -- (n13) node[edgelabel] {31};
+
+% 边定义 - 到汇聚节点
+\draw (n5) -- (n14) node[edgelabel] {15};
+\draw (n6) -- (n14) node[edgelabel] {14};
+\draw (n7) -- (n14) node[edgelabel] {16};
+\draw (n8) -- (n14) node[edgelabel] {18};
+\draw (n9) -- (n14) node[edgelabel] {19};
+\draw (n10) -- (n14) node[edgelabel] {17};
+\draw (n11) -- (n14) node[edgelabel] {21};
+\draw (n12) -- (n14) node[edgelabel] {13};
+\draw (n13) -- (n14) node[edgelabel] {15};
+
+\end{tikzpicture}
+\caption{DAG with 15 tasks and communication consumption}
+\label{fig2}
+\end{figure}
+
+\section{System Model And Problem Formulation}
+This section presents our system model and formulates the optimization problem tackled in this study. To facilitate understanding, Table \ref{table1} compiles the notations and their respective definitions as they appear throughout the text.
+
+\subsection{Scheduling Model in Kubernetes Heterogeneous Clusters}
+
+In this paper, the task scheduling problem is modeled on a Kubernetes heterogeneous cluster.  
+The system consists of three fundamental elements: tasks (modeled as a DAG), computing nodes, and network resources.  
+The following notations and model description are provided.
+
+Let the application be represented as a Directed Acyclic Graph (DAG) \(G=(V,E)\), as shown in fig\ref{fig2}
+where \(V=\{\tau_1,\tau_2,\dots,\tau_{t_n}\}\) denotes the set of tasks,  
+and \(E\subseteq V\times V\) denotes the set of precedence constraints.  
+If \((\tau_u,\tau_v)\in E\), task \(\tau_v\) depends on the output of task \(\tau_u\),  
+and can start execution only after \(\tau_u\) finishes and all required data have been transferred.  
+Each edge \((\tau_u,\tau_v)\) is associated with a data volume \(\delta_{u,v}\),  
+used to calculate communication time.  
+Tasks without predecessors are called \emph{entry} tasks,  
+and tasks without successors are \emph{exit} tasks.
+
+The cluster consists of a set of heterogeneous nodes \(N=\{n_1,n_2,\dots,n_m\}\).  
+Each node \(n_i\) is characterized by a capacity vector
+\(\mathcal{C}_i=(\text{cores}_i,\;\text{mem}_i,\;\text{gpu}_i,\;p_i)\),  
+where \(\text{cores}_i\) and \(\text{mem}_i\) denote the allocatable CPU cores and memory size,  
+\(\text{gpu}_i\) denotes the available GPUs/accelerators,  
+and \(p_i\) is the processing capability factor (e.g., normalized computational speed).  
+In Kubernetes, each task is encapsulated as a Pod that declares a resource request;  
+the scheduler must ensure that the Pod’s request does not exceed the node capacity.
+
+Each task \(\tau_u\) is described by its workload \(L_u\) (e.g., required CPU cycles)  
+and a resource request vector
+\(R_u=(r^{\text{cpu}}_u,\; r^{\text{mem}}_u,\; r^{\text{gpu}}_u)\).  
+The scheduler decides the placement of each Pod such that node capacity constraints are satisfied.
+
+\subsubsection{Computation Time}
+The baseline execution time of task \(\tau_u\) on node \(n_i\),  
+assuming exclusive execution, is given by
+\[
+\tilde{w}_{u,i} \;=\; \frac{L_u}{p_i} + \sigma_u ,
+\]
+where \(\sigma_u\) is a fixed overhead (e.g., container startup).  
+
+\subsubsection{Communication Time}
+For an edge \((\tau_u,\tau_v)\), if \(\tau_u\) is executed on node \(n_i\) and \(\tau_v\) on node \(n_j\),  
+the data transfer time is
+\[
+c_{u,v}^{\,i,j} =
+\begin{cases}
+0, & i=j,\\[4pt]
+\dfrac{\delta_{u,v}}{b_{i,j}} + \ell_{i,j}, & i\neq j,
+\end{cases}
+\]
+where \(b_{i,j}\) is the available bandwidth between nodes \(n_i\) and \(n_j\),  
+and \(\ell_{i,j}\) is the network latency.  
+If tasks are scheduled to the same node (\(i=j\)),  
+communication overhead is considered negligible.
+
+\subsubsection{Decision Variables and Constraints}
+Let binary variable \(x_{u,i}\in\{0,1\}\) indicate whether task \(\tau_u\) is assigned to node \(n_i\).  
+Each task must be assigned to exactly one node:
+\[
+\sum_{i=1}^{m} x_{u,i} = 1,\quad \forall u.
+\]
+
+Let \(s_u\) and \(f_u\) denote the start and completion times of task \(\tau_u\).  
+Under the non-preemptive assumption, if \(\tau_u\) is assigned to node \(n_i\)
+with concurrent set \(S_i(t)\) at time \(t\),  
+the completion time satisfies
+\[
+f_u = s_u + w_{u,i}\big(S_i(\cdot)\big).
+\]
+For any edge \((\tau_u,\tau_v)\in E\), if \(x_{u,i}=x_{v,j}=1\),
+\[
+s_v \;\ge\; f_u + c_{u,v}^{\,i,j}.
+\]
+
+Resource capacity constraints must hold for any node \(n_i\) and time \(t\):
+\[
+\sum_{\tau_u \in A_i(t)} R_u \le \mathcal{C}_i[0:2],
+\]
+where \(A_i(t)\) is the set of tasks running on node \(n_i\) at time \(t\).  
+GPU and other discrete resources are similarly constrained.
+
+\subsubsection{Objective Function}
+The primary optimization goal is to minimize the workflow makespan:
+\[
+\min\; C_{\max} \;=\; \min\; \max_{u\in V} f_u.
+\]
+Secondary objectives include improving resource utilization,
+reducing average waiting time, and enhancing scheduling stability.
+
+\subsubsection{Assumptions}
+\begin{itemize}
+    \item \textbf{Non-preemptive execution:} Once a Pod starts on a node, it runs to completion without migration.
+    \item \textbf{Resource matching based on requests:} Scheduling decisions respect the resource \emph{requests} declared by each Pod.
+    \item \textbf{Known network parameters:} Bandwidth \(B=[b_{i,j}]\) and latency \(\Lambda=[\ell_{i,j}]\) are assumed measurable through monitoring or benchmarking.
+\end{itemize}
+
+ \subsection{Problem Formulation}
+
+Based on the above system model, we formulate the workflow scheduling
+problem on a Kubernetes heterogeneous cluster as follows.  
+Given a DAG of tasks \(G=(V,E)\), a set of computing nodes
+\(N=\{n_1,n_2,\dots,n_m\}\), and system parameters including
+node capacities \(\mathcal{C}_i\), processing speed \(p_i\),
+inter-node bandwidth matrix \(B=[b_{i,j}]\), and latency matrix
+\(\Lambda=[\ell_{i,j}]\),  
+the objective is to determine for each task \(\tau_u \in V\)
+its execution node and start time while satisfying the following
+constraints:
+
+\begin{enumerate}
+    \item \textbf{Precedence constraints:}  
+    For each edge \((\tau_u,\tau_v)\in E\),
+    the start time of task \(\tau_v\) must satisfy
+    \[
+    s_v \;\ge\; f_u + c_{u,v}^{\,i,j},
+    \]
+    where \(c_{u,v}^{\,i,j}\) is the communication delay
+    if \(\tau_u\) and \(\tau_v\) are executed on nodes \(n_i\)
+    and \(n_j\), respectively.
+
+    \item \textbf{Resource constraints:}  
+    At any time \(t\) and for each node \(n_i\),
+    the aggregate CPU, memory, and GPU demands of
+    the set of tasks running on that node
+    must not exceed the node's allocatable capacity:
+    \[
+    \sum_{\tau_u \in A_i(t)} R_u \le \mathcal{C}_i[0:2],
+    \]
+    with similar constraints for GPUs and other discrete resources.
+
+    \item \textbf{Non-preemptive execution:}  
+    Once a Pod (task) is scheduled to a node and begins execution,
+    it runs to completion without migration or interruption.
+\end{enumerate}
+
+The primary optimization goal is to minimize the \emph{makespan}
+of the workflow:
+\[
+\min C_{\max} \;=\; \min \max_{u \in V} f_u ,
+\]
+where \(f_u\) denotes the completion time of task \(\tau_u\).  
+Secondary objectives include improving overall resource utilization,
+reducing average waiting time, and enhancing scheduling stability.
+
+This problem can be viewed as a \emph{heterogeneous workflow scheduling}
+problem with multi-dimensional resource constraints, which is
+\(\mathsf{NP}\)-hard.  
+Therefore, efficient heuristic or approximation algorithms are required to obtain
+near-optimal solutions within practical time.
+
+
+\section{Algorithm Design}
+\subsection{Cost Prediction Matrix and Conflict-Aware Cost Matrix}
+
+The PPCFT algorithm consists of two main phases: the \textit{task prioritization phase} and the \textit{processor selection phase}.  
+The Cost Prediction Matrix (CPM) is used in the task prioritization phase, while the Conflict-Aware Cost Matrix (CCM) assists in the processor selection phase.  
+This subsection first introduces the definitions and computation methods of these two matrices.  
+
+The \textbf{Cost Prediction Matrix (CPM)} measures the minimum path cost from the current task to the exit task across all processors.  
+Its recursive definition is given as:
+\begin{equation}
+\resizebox{0.90\hsize}{!}{$ 
+\begin{aligned}
+& \operatorname{CPM}\left(\tau_u, n_i\right)= \\
+& \quad\left\{\begin{array}{l}
+\tilde{w}_{u,i} \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad\tau_u=\tau_{\text {exit }} \\ 
+\tilde{w}_{u, i}+
+\max _{\tau_v \in \operatorname{succ}\left(\tau_u\right)}\left\{\min _{n_j \in N}
+\left\{\begin{array}{l}\operatorname{CPM}\left(\tau_v, n_j\right)+c_{u,v}^{\,i,j}
+\end{array}\right\}\right\}, \text { else }
+\end{array}\right.
+\end{aligned}
+$}
+\end{equation}
+In existing predictive scheduling methods, such as the Optimistic Cost Table (OCT) used in PEFT, the Predict Cost Matrix (PCM) in PPTS[8], the Improved Predict Cost Matrix (IPCM) in IPPOSS, and the Balanced Prediction Cost Matrix (BPCM) in BPPTS[10], the average communication bandwidth is typically adopted to estimate inter-task communication delays.  
+The motivation of this strategy is to address the unpredictability of parallel conflicts by smoothing communication costs, thereby improving model robustness.  
+However, these methods fail to explicitly model the communication characteristics of heterogeneous resources, resulting in reduced prediction accuracy in systems with strong communication heterogeneity.  
+
+In contrast, the CPM proposed in this paper incorporates the actual bandwidth between processors.  
+Instead of relying on system-wide averages, it dynamically computes communication costs based on real processor-to-processor bandwidth.  
+This improvement is enabled by the introduction of the conflict-aware mechanism, which equips the scheduling system with the ability to predict parallel conflicts, thus ensuring a safer and more accurate communication modeling strategy.  
+
+Before introducing the \textbf{Conflict-Aware Cost Matrix (CCM)}, we first define the \textbf{Historical Cost Prediction Matrix (HCPM)}, which estimates the minimum path cost from entry tasks to the current task across all processors.  
+It is defined as:
+\begin{equation}
+\resizebox{0.90\hsize}{!}{$ 
+\begin{aligned}
+& \operatorname{HCPM}\left(\tau_u, p_i\right)= \\
+& \quad\left\{\begin{array}{l}
+0   \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad \qquad {\tau_u=\tau_{in}}\\
+\max _{\tau_u \in \operatorname{proc}\left(\tau_u\right)}\left\{\min _{n_j \in N}
+\left[\begin{array}{l}\operatorname{HCPM}\left(\tau_v, n_j\right)+c_{u,v}^{\,i,j}+\tilde{w}_{v, j}
+\end{array}\right]\right\} \text { else }
+\end{array}\right.
+\end{aligned}
+$}
+\end{equation}
+By calculating HCPM, a predicted assignment processor can be determined for each task.  
+
+Based on this, the \textbf{Conflict-Aware Cost Matrix (CCM)} is introduced.  
+During scheduling, CCM dynamically adjusts the original prediction costs according to parallel conflicts.  
+When entering the processor selection stage, tasks are traversed in priority order.  
+For each higher-priority task $\tau_k$ already assigned to a processor $n_i$, if the current task $\tau_u$ is also predicted to be assigned to $n_i$ and the conflict condition
+\begin{equation}
+\begin{aligned}
+& CPM(\tau_u,n_i) \in\left[CPM\left(\tau_k, n_i\right),
+CPM\left(\tau_k, n_i\right)+\tilde{w}_{k, i}\right] \\
+& \text{and } \\
+& R_u +R_k\le \mathcal{C}_i[0:2]
+\end{aligned}
+\end{equation}
+is satisfied, then the CCM value of the preceding task is updated as:
+\begin{equation}
+CCM(\tau_k,n_i)=\max \left(CPM\left(\tau_k,n_i\right), CPM\left(\tau_u, n_i\right)+\tilde{w}_{k,i}\right)
+\end{equation}
+
+This strategy effectively avoids scheduling overlaps caused by inaccurate predictions, thereby improving the reliability of scheduling decisions and enhancing the ability to capture task conflicts.
+
+\subsection{Task Prioritization Phase}
+
+In the task prioritization phase of PPCFT, tasks are sorted according to their computed ranking values.  
+Tasks with larger values are placed earlier in the priority list.  
+The ranking value of each task is obtained through the harmonic mean of its CPM values across all processors, defined as:
+\begin{equation}
+\operatorname{rank}\left(\tau_u\right)=\frac{N}{\sum_{t=1}^N 1 / CPM\left(\tau_u, n_t\right)}
+\end{equation}
+Here, the harmonic mean of CPM is used to measure the relative importance of each task within the scheduling queue.  
+For the DAG shown in Fig.\ref{fig2}, the HEFT, PEFT    and PPCFT algorithms generate entirely different task priority lists.
+
+\subsection{Processor Selection Phase}
+
+In the processor selection phase, the PPCFT algorithm employs the Conflict-Aware Cost Matrix (CCM) to evaluate the predicted completion time of tasks under the consideration of parallel conflicts.  
+The computation of CCM involves two steps.  
+First, the Historical Cost Prediction Matrix (HCPM) is computed for each task, and for every task-processor pair the value of CPM+HCPM is obtained to determine the expected processor.  
+Second, based on the predicted processor assignment, the CCM values are calculated.  
+
+According to this design, the PPCFT algorithm selects the processor that yields the minimum value of $EFT_{CCM}$.  
+The formula is expressed as:
+\begin{equation}
+EFT_{CCM}(\tau_u, n_i) = EFT(\tau_u, n_i)+CCM(\tau_u, n_i)\tag{6}
+\end{equation}
+
+Existing list-based scheduling algorithms rarely take processor conflicts explicitly into account.  
+Most methods rely on average computation time~\cite{ref10} and average communication time~\cite{ref6,ref7,ref8,ref9,ref10} to compensate for the lack of conflict awareness.  
+Such approaches do not explicitly model processor-level conflicts, nor do they incorporate adjustable penalty mechanisms during scheduling.  
+
+In contrast, the proposed Conflict-Aware Cost Matrix (CCM) considers not only task communication delay but also dynamically updates costs during the scheduling stage based on the current processor load and conflict history.  
+By predicting the probability of conflicts, CCM enhances the robustness of scheduling decisions.  
+Moreover, CCM works in conjunction with the Cost Prediction Matrix (CPM), enabling joint optimization in both task prioritization and processor assignment phases, which is absent in existing methods.
+\subsection{Detailed Description of the PPCFT Algorithm}
+
+The PPCFT algorithm extends the classic list scheduling paradigm by incorporating two predictive matrices: the Cost Prediction Matrix (CPM) and the Conflict-Aware Cost Matrix (CCM). These two matrices are used in the task prioritization phase and the processor selection phase respectively, forming a ``predict–adjust–assign'' procedure that enables the algorithm to account for both communication heterogeneity and parallel conflicts in Kubernetes heterogeneous clusters.
+
+The algorithm first computes the baseline execution time for each task on every node, and then recursively derives the CPM values in a backward pass from the exit task to the entry tasks. In a complementary forward pass, the Historical Cost Prediction Matrix (HCPM) is computed to capture accumulated execution costs from entry to the current task. The task priority is then determined by the harmonic mean of CPM values across all nodes, and tasks are sorted into a ready list according to their priority. In parallel, the algorithm predicts candidate nodes for each task using the combined CPM and HCPM, and initializes the CCM values.
+
+During scheduling, the algorithm repeatedly extracts the highest-priority task from the ready list. For each candidate node, it calculates the earliest finish time under conflict-aware cost adjustment, denoted as $EFT_{CCM}$. The task is then assigned to the node that minimizes $EFT_{CCM}$, after which both the ready list and the CCM values are updated dynamically. This iterative process continues until all tasks have been scheduled, at which point the algorithm outputs the final mapping and schedule. The overall scheduling procedure is illustrated in Fig.~\ref{fig:ppcft_arch}.
+
+The pseudocode of the PPCFT algorithm is summarized in Algorithm~\ref{alg:ppcft}. Compared with existing list-based algorithms such as HEFT and PEFT, PPCFT introduces conflict-aware adjustment in processor selection while maintaining the same theoretical time complexity.
+
+
+\begin{algorithm}[htbp]
+\caption{PPCFT Scheduling Algorithm}
+\label{alg:ppcft}
+\begin{algorithmic}
+\REQUIRE DAG $G=(V,E)$, heterogeneous nodes $N$
+\ENSURE Task-to-node assignment and schedule times
+\STATE Compute baseline execution times $\tilde w_{u,i}$
+\STATE Backward pass: compute CPM values
+\STATE Forward pass: compute HCPM values
+\STATE Compute task priorities from harmonic mean of CPM
+\STATE Initialize ready list and candidate processors
+\WHILE{ready list not empty}
+  \STATE Select task $\tau_u$ with highest priority
+  \FOR{each candidate node $n_i$}
+    \STATE Compute $EFT_{CCM}(\tau_u,n_i)$
+  \ENDFOR
+  \STATE Assign $\tau_u$ to node with minimal $EFT_{CCM}$
+  \STATE Update ready list and CCM values
+\ENDWHILE
+\STATE Output final schedule
+\end{algorithmic}
+\end{algorithm}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.4\textwidth}{!}{
+\begin{tikzpicture}[
+  node/.style={draw, rounded corners, align=center, inner sep=6pt},
+  arr/.style={-{Stealth[length=3mm]}, thick},
+  box/.style={draw, rectangle, rounded corners, fill=white, inner sep=6pt}
+]
+  % nodes
+  \node[node] (input) {Input:\\DAG $G=(V,E)$, Nodes $N$,\\$L_u,R_u,p_i,B,\Lambda$};
+  \node[node, below=10mm of input] (step1) {Compute baseline $\tilde w_{u,i}$};
+  \node[node, below=8mm of step1] (step2) {Backward: compute CPM};
+  \node[node, below=8mm of step2] (step3) {Forward: compute HCPM};
+  \node[node, below=8mm of step3] (rank) {Compute rank($\tau_u$) \\Init ReadyList};
+  \node[node, right=30mm of rank] (predict) {Predict candidate nodes \\Init CCM};
+  \node[node, below=12mm of rank] (loop) {While ReadyList not empty:\\pop highest-rank task};
+  \node[node, below=10mm of loop] (eval) {For each candidate node:\\compute $EFT_{CCM}$};
+  \node[node, below=10mm of eval] (assign) {Choose node with minimal EFT$_{CCM}$ \\Assign task, update ReadyList};
+  \node[node, below=10mm of assign] (output) {Output: final schedule};
+
+  % arrows
+  \draw[arr] (input) -- (step1);
+  \draw[arr] (step1) -- (step2);
+  \draw[arr] (step2) -- (step3);
+  \draw[arr] (step3) -- (rank);
+  \draw[arr] (rank) -- (loop);
+  \draw[arr] (predict) -- (loop);
+  \draw[arr] (loop) -- (eval);
+  \draw[arr] (eval) -- (assign);
+  \draw[arr] (assign) -- (output);
+  \draw[arr, dashed] (rank.east) -- ++(8mm,0) |- (predict.north);
+\end{tikzpicture}
+}
+\caption{Architecture of the PPCFT Algorithm}
+\label{fig:ppcft_arch}
+\end{figure}
+
+\section{Results Analysis and Discussion}
+\section{Conclusion and Future Work}
+
+In this paper, we proposed a novel scheduling algorithm, \emph{Predicted Parallel Conflict-aware Finish Time (PPCFT)}, designed for heterogeneous Kubernetes clusters. The algorithm integrates two complementary prediction matrices: the Cost Prediction Matrix (CPM) for task priority ordering and the Conflict-aware Cost Matrix (CCM) for processor selection. By jointly modeling task dependencies, resource heterogeneity, and parallel conflict behaviors, PPCFT improves scheduling accuracy and stability compared to classical list-based approaches such as HEFT, PEFT, and IPPOSS. Theoretical analysis indicates that PPCFT achieves enhanced robustness without increasing overall time complexity, while the integration into a Kubernetes scheduling framework highlights its practical relevance.
+
+Future work will extend PPCFT along several directions. First, we plan to implement and evaluate PPCFT in real Kubernetes clusters with diverse workloads, verifying its effectiveness under large-scale, dynamic, and resource-constrained scenarios. Second, we will consider more complex resource types such as multi-GPU sharing, NUMA architectures, and heterogeneous accelerators to better capture emerging hardware trends. Third, adaptive learning mechanisms will be incorporated into CPM and CCM, enabling the scheduler to refine its predictions based on historical runtime data. Finally, integration with cloud-native scheduling policies, such as autoscaling and fault-tolerant mechanisms, will be explored to further enhance applicability in production-grade environments.
+
+\section*{Acknowledgment}
+
+
+
+\begin{thebibliography}{00}
+\bibitem{b1} O. Sinnen and L. A. Sousa, "Communication contention in task scheduling," in IEEE Transactions on Parallel and Distributed Systems, vol. 16, no. 6, pp. 503-515, June 2005, doi: 10.1109/TPDS.2005.64. 
+\bibitem{b2} AGUILAR J and GELENBE E. Task assignment and transaction clustering heuristics for distributed systems[J]. Information Sciences, 1997, 97(1/2): 199–219. doi: 10.1016/S0020-0255(96)00178-8.
+\bibitem{b3} HUANG Kuochan, GU D S, LIU H C, et al. Task clustering heuristics for efficient execution time reduction in workflow scheduling[J]. Journal of Computers, 2017, 28(1): 43–56.doi: 10.3966/199115592017022801004.
+\bibitem{b4} TIAN Qiao, LI Jingmei, XUE Di, et al. A hybrid task scheduling algorithm based on task clustering[J]. Mobile Networks and Applications, 2020, 25(4):1518–1527. doi: 10.1007/s11036-019-01356-x.
+\bibitem{b5} SULAIMAN M, HALIM Z, WAQAS M, et al. A hybrid listbased task scheduling scheme for heterogeneous computing[J]. The Journal of Supercomputing,2021,77(9):1025–10288. doi: 10.1007/s11227-021-03685-9.
+\bibitem{b6} H. Topcuoglu, S. Hariri and Min-You Wu, "Performance-effective and low-complexity task scheduling for heterogeneous computing," in IEEE Transactions on Parallel and Distributed Systems, vol. 13, no. 3, pp. 260-274, March 2002, doi: 10.1109/71.993206.
+\bibitem{b7} H. Arabnejad and J. G. Barbosa, "List Scheduling Algorithm for Heterogeneous Systems by an Optimistic Cost Table," in IEEE Transactions on Parallel and Distributed Systems, vol. 25, no. 3, pp. 682-694, March 2014, doi: 10.1109/TPDS.2013.57.
+\bibitem{b8} Hamza Djigal, Jun Feng, and Jiamin Lu. 2019. Task Scheduling for Heterogeneous Computing using a Predict Cost Matrix. In Workshop Proceedings of the 48th International Conference on Parallel Processing (ICPP Workshops '19). Association for Computing Machinery, New York, NY, USA, Article 25, 1–10. https://doi.org/10.1145/3339186.3339206
+\bibitem{b9}YAO Yu, SONG Yukun, YANG Guowei, HUANG Ying, ZHANG Duoli. A List Scheduling Algorithm for Heterogeneous Computing Systems Using Improved Predict Cost Matrix for Task Prioritizing[J]. Journal of Electronics \& Information Technology, 2023, 45(1): 125-133. doi: 10.11999/JEIT211150
+\bibitem{b10}Min Wang, Jiawang Chen, Haoyuan Wang, Ziyi Gao, Weihao Bian, Sibo Qiao, An enhanced list scheduling algorithm for heterogeneous computing using an optimized Predictive Cost Matrix, Future Generation Computer Systems, Volume 166, 2025, 107733, ISSN 0167-739X, https://doi.org/10.1016/j.future.2025.107733. 
+\bibitem{b11}Mack, Joshua et al. “Performant, Multi-objective Scheduling of Highly Interleaved Task Graphs on Heterogeneous System on Chip Devices.” IEEE Transactions on Parallel and Distributed Systems PP (2021): 1-1.
+\bibitem{b12}Yu-meng Chen, Song-lin Liu, Yan-jun Chen, Xiang Ling, A scheduling algorithm for heterogeneous computing systems by edge cover queue, Knowledge-Based Systems, Volume 265, 2023 110369, ISSN 0950-7051, https://doi.org/10.1016/j.knosys.2023.110369.
+\bibitem{b13}Y. Zhao, S. Cao and L. Yan, "List Scheduling Algorithm Based on Pre-Scheduling for Heterogeneous Computing,"2019 IEEE Intl Conf on Parallel \& Distributed Processing with Applications, Big Data \& Cloud Computing, Sustainable Computing \& Communications, Social Computing \& Networking (ISPA/BDCloud/SocialCom/SustainCom), Xiamen, China, 2019, pp. 588-595, doi: 10.1109/ISPA-BDCloud-SustainCom-SocialCom48970.2019.00089.
+\bibitem{b14}H. Gholami and R. Zakerian, "A List-based Heuristic Algorithm for Static Task Scheduling in Heterogeneous Distributed Computing Systems,"2020 6th International Conference on Web Research (ICWR), Tehran, Iran, 2020, pp. 21-26, doi: 10.1109/ICWR49608.2020.9122306.
+\bibitem{b15}Kenshin Abe and Zijian Xu "Solving NP-Hard Problems on Graphs with Extended AlphaGo Zero"  arXiv:1905.11623
+\bibitem{b16}Hanjun Dai, Elias B. Khalil, Yuyu Zhang, Bistra Dilkina, and Le Song. 2017. Learning combinatorial optimization algorithms over graphs. In Proceedings of the 31st International Conference on Neural Information Processing Systems (NIPS'17). Curran Associates Inc., Red Hook, NY, USA, 6351–6361.
+\bibitem{b17}Zhuwen Li, Qifeng Chen, and Vladlen Koltun. Combinatorial optimiza
+tion with graph convolutional networks and guided tree search. CoRR, abs/1810.10659, 2018.
+\bibitem{b18}Akash Mittal, Anuj Dhawan, Sahil Manchanda, Sourav Medya, Sayan Ranu, and Ambuj K. Singh. Learning heuristics over large graphs via deep reinforcement learning. CoRR, abs/1903.03332, 2019.
+\bibitem{b19}W. Zhang and T.G. Dietterich. A reinforcement learning approach to 
+job-shop scheduling. In Proc. IJCAI, pages 1114–1120, 1995.
+\bibitem{b20}N. Grinsztajn, O. Beaumont, E. Jeannot and P. Preux, "READYS: A Reinforcement Learning Based Strategy for Heterogeneous Dynamic Scheduling," 2021 IEEE International Conference on Cluster Computing (CLUSTER), Portland, OR, USA, 2021, pp. 70-81, doi: 10.1109/Cluster48925.2021.00031. 
+\end{thebibliography}
+
+\end{document}
+
+

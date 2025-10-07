@@ -1,0 +1,73 @@
+{
+  "nodes": [
+    {
+      "nodeId": "generated-node-0",
+      "computePower": 184.8,
+      "cpuCapacity": 328,
+      "memoryCapacity": 1486,
+      "gpuCapacity": 348,
+      "networkLatency": 1.071,
+      "networkBandwidth": 154312.2,
+      "description": "Generated processor 0"
+    },
+    {
+      "nodeId": "generated-node-1",
+      "computePower": 145.5,
+      "cpuCapacity": 636,
+      "memoryCapacity": 1394,
+      "gpuCapacity": 419,
+      "networkLatency": 1.265,
+      "networkBandwidth": 132248.3,
+      "description": "Generated processor 1"
+    },
+    {
+      "nodeId": "generated-node-2",
+      "computePower": 42.9,
+      "cpuCapacity": 646,
+      "memoryCapacity": 972,
+      "gpuCapacity": 664,
+      "networkLatency": 0.457,
+      "networkBandwidth": 161188.7,
+      "description": "Generated processor 2"
+    },
+    {
+      "nodeId": "generated-node-3",
+      "computePower": 168.9,
+      "cpuCapacity": 794,
+      "memoryCapacity": 837,
+      "gpuCapacity": 579,
+      "networkLatency": 0.277,
+      "networkBandwidth": 60139.8,
+      "description": "Generated processor 3"
+    }
+  ],
+  "networkMatrix": {
+    "description": "Generated network matrix for 4 processors",
+    "matrix": [
+      [
+        0,
+        0.766,
+        0.753,
+        0.643
+      ],
+      [
+        0.171,
+        0,
+        0.856,
+        0.767
+      ],
+      [
+        0.238,
+        0.609,
+        0,
+        0.329
+      ],
+      [
+        0.521,
+        0.766,
+        0.217,
+        0
+      ]
+    ]
+  }
+}

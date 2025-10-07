@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "turbo-tiny",
+      "computePower": 35.0,
+      "cpuCapacity": 80,
+      "memoryCapacity": 160,
+      "gpuCapacity": 0,
+      "networkLatency": 0.2,
+      "networkBandwidth": 60000.0,
+      "description": "涡轮增压微型节点"
+    },
+    {
+      "nodeId": "steady-medium", 
+      "computePower": 8.0,
+      "cpuCapacity": 220,
+      "memoryCapacity": 440,
+      "gpuCapacity": 0,
+      "networkLatency": 1.2,
+      "networkBandwidth": 8000.0,
+      "description": "稳定中型节点"
+    },
+    {
+      "nodeId": "bulk-large",
+      "computePower": 2.5,
+      "cpuCapacity": 600,
+      "memoryCapacity": 1200,
+      "gpuCapacity": 0,
+      "networkLatency": 8.0,
+      "networkBandwidth": 1200.0,
+      "description": "批量大型节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.2, 0.4],
+      [0.2, 0, 1.2],
+      [0.4, 1.2, 0]
+    ]
+  }
+}

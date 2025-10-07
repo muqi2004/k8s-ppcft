@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "perfect-node-1",
+      "computePower": 112.0,
+      "cpuCapacity": 352,
+      "memoryCapacity": 704,
+      "gpuCapacity": 352,
+      "networkLatency": 0.092,
+      "networkBandwidth": 112000.0,
+      "description": "完美节点1"
+    },
+    {
+      "nodeId": "perfect-node-2", 
+      "computePower": 76.0,
+      "cpuCapacity": 332,
+      "memoryCapacity": 885,
+      "gpuCapacity": 332,
+      "networkLatency": 0.26,
+      "networkBandwidth": 76000.0,
+      "description": "完美节点2"
+    },
+    {
+      "nodeId": "perfect-node-3",
+      "computePower": 46.0,
+      "cpuCapacity": 505,
+      "memoryCapacity": 1285,
+      "gpuCapacity": 505,
+      "networkLatency": 0.68,
+      "networkBandwidth": 46000.0,
+      "description": "完美节点3"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.092, 0.184],
+      [0.092, 0, 0.26],
+      [0.184, 0.26, 0]
+    ]
+  }
+}

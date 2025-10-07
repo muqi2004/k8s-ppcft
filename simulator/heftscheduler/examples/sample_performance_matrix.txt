@@ -1,0 +1,11 @@
+10
+0 100.0 512 200 0 ubuntu:20.04
+1 150.0 1024 300 1 tensorflow/tensorflow:latest-gpu
+2 80.0 256 150 0 nginx:latest
+3 200.0 2048 500 2 pytorch/pytorch:latest
+4 120.0 2048 250 0 node:16
+5 200.0 512 300 2 ubuntu:20.04
+6 133.0 1024 200 1 tensorflow/tensorflow:latest-gpu
+7 120.0 1024 250 2 nginx:latest
+8 433.0 2048 300 0 pytorch/pytorch:latest
+9 215.0 2048 450 2 node:16

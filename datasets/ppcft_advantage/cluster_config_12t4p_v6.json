@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "lightning-bolt",
+      "computePower": 80.0,
+      "cpuCapacity": 88,
+      "memoryCapacity": 176,
+      "gpuCapacity": 0,
+      "networkLatency": 0.02,
+      "networkBandwidth": 200000.0,
+      "description": "闪电节点"
+    },
+    {
+      "nodeId": "rocket-engine", 
+      "computePower": 35.0,
+      "cpuCapacity": 250,
+      "memoryCapacity": 500,
+      "gpuCapacity": 0,
+      "networkLatency": 0.15,
+      "networkBandwidth": 35000.0,
+      "description": "火箭引擎节点"
+    },
+    {
+      "nodeId": "steady-worker",
+      "computePower": 15.0,
+      "cpuCapacity": 450,
+      "memoryCapacity": 900,
+      "gpuCapacity": 0,
+      "networkLatency": 0.8,
+      "networkBandwidth": 15000.0,
+      "description": "稳定工作节点"
+    },
+    {
+      "nodeId": "bulk-processor",
+      "computePower": 4.0,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 2000,
+      "gpuCapacity": 0,
+      "networkLatency": 6.0,
+      "networkBandwidth": 4000.0,
+      "description": "批量处理节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.02, 0.04, 0.08],
+      [0.02, 0, 0.15, 0.3],
+      [0.04, 0.15, 0, 0.8],
+      [0.08, 0.3, 0.8, 0]
+    ]
+  }
+}

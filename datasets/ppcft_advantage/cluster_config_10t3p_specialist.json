@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "compute-specialist",
+      "computePower": 200.0,
+      "cpuCapacity": 500,
+      "memoryCapacity": 300,
+      "gpuCapacity": 0,
+      "networkLatency": 0.1,
+      "networkBandwidth": 100000.0,
+      "description": "计算专家节点 - 超强CPU"
+    },
+    {
+      "nodeId": "memory-master", 
+      "computePower": 50.0,
+      "cpuCapacity": 200,
+      "memoryCapacity": 2000,
+      "gpuCapacity": 0,
+      "networkLatency": 0.5,
+      "networkBandwidth": 50000.0,
+      "description": "内存大师节点 - 超大内存"
+    },
+    {
+      "nodeId": "gpu-powerhouse",
+      "computePower": 80.0,
+      "cpuCapacity": 300,
+      "memoryCapacity": 600,
+      "gpuCapacity": 1000,
+      "networkLatency": 0.3,
+      "networkBandwidth": 80000.0,
+      "description": "GPU动力节点 - 超强GPU"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.1, 0.2],
+      [0.1, 0, 0.5],
+      [0.2, 0.5, 0]
+    ]
+  }
+}

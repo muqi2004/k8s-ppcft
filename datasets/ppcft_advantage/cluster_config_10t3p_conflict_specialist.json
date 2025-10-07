@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "conflict-compute",
+      "computePower": 130.0,
+      "cpuCapacity": 340,
+      "memoryCapacity": 800,
+      "gpuCapacity": 300,
+      "networkLatency": 0.06,
+      "networkBandwidth": 130000.0,
+      "description": "冲突计算节点"
+    },
+    {
+      "nodeId": "conflict-memory", 
+      "computePower": 85.0,
+      "cpuCapacity": 310,
+      "memoryCapacity": 1100,
+      "gpuCapacity": 280,
+      "networkLatency": 0.18,
+      "networkBandwidth": 85000.0,
+      "description": "冲突内存节点"
+    },
+    {
+      "nodeId": "conflict-gpu",
+      "computePower": 105.0,
+      "cpuCapacity": 325,
+      "memoryCapacity": 750,
+      "gpuCapacity": 550,
+      "networkLatency": 0.10,
+      "networkBandwidth": 105000.0,
+      "description": "冲突GPU节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.06, 0.10],
+      [0.06, 0, 0.18],
+      [0.10, 0.18, 0]
+    ]
+  }
+}

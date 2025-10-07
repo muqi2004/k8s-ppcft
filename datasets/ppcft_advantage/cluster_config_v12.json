@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "speed-demon",
+      "computePower": 25.0,
+      "cpuCapacity": 80,
+      "memoryCapacity": 160,
+      "gpuCapacity": 0,
+      "networkLatency": 0.1,
+      "networkBandwidth": 50000.0,
+      "description": "高速但容量有限"
+    },
+    {
+      "nodeId": "balanced-node", 
+      "computePower": 8.0,
+      "cpuCapacity": 200,
+      "memoryCapacity": 400,
+      "gpuCapacity": 0,
+      "networkLatency": 1.0,
+      "networkBandwidth": 8000.0,
+      "description": "平衡性能和容量"
+    },
+    {
+      "nodeId": "capacity-king",
+      "computePower": 3.0,
+      "cpuCapacity": 500,
+      "memoryCapacity": 1000,
+      "gpuCapacity": 0,
+      "networkLatency": 5.0,
+      "networkBandwidth": 2000.0,
+      "description": "大容量但速度较慢"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.1, 0.2],
+      [0.1, 0, 1.0],
+      [0.2, 1.0, 0]
+    ]
+  }
+}

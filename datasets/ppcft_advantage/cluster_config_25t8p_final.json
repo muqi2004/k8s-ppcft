@@ -1,0 +1,97 @@
+{
+  "nodes": [
+    {
+      "nodeId": "chaos-fast",
+      "computePower": 450.0,
+      "cpuCapacity": 81,
+      "memoryCapacity": 162,
+      "gpuCapacity": 0,
+      "networkLatency": 0.0003,
+      "networkBandwidth": 900000.0,
+      "description": "混沌快速节点"
+    },
+    {
+      "nodeId": "conflict-zone", 
+      "computePower": 240.0,
+      "cpuCapacity": 162,
+      "memoryCapacity": 324,
+      "gpuCapacity": 0,
+      "networkLatency": 0.003,
+      "networkBandwidth": 240000.0,
+      "description": "冲突区域节点"
+    },
+    {
+      "nodeId": "battle-ground",
+      "computePower": 130.0,
+      "cpuCapacity": 243,
+      "memoryCapacity": 486,
+      "gpuCapacity": 0,
+      "networkLatency": 0.015,
+      "networkBandwidth": 130000.0,
+      "description": "战场节点"
+    },
+    {
+      "nodeId": "resource-war",
+      "computePower": 70.0,
+      "cpuCapacity": 365,
+      "memoryCapacity": 730,
+      "gpuCapacity": 0,
+      "networkLatency": 0.08,
+      "networkBandwidth": 70000.0,
+      "description": "资源战争节点"
+    },
+    {
+      "nodeId": "scheduling-hell",
+      "computePower": 38.0,
+      "cpuCapacity": 547,
+      "memoryCapacity": 1094,
+      "gpuCapacity": 0,
+      "networkLatency": 0.4,
+      "networkBandwidth": 38000.0,
+      "description": "调度地狱节点"
+    },
+    {
+      "nodeId": "complexity-maze",
+      "computePower": 20.0,
+      "cpuCapacity": 821,
+      "memoryCapacity": 1642,
+      "gpuCapacity": 0,
+      "networkLatency": 1.8,
+      "networkBandwidth": 20000.0,
+      "description": "复杂迷宫节点"
+    },
+    {
+      "nodeId": "decision-chaos",
+      "computePower": 10.0,
+      "cpuCapacity": 1231,
+      "memoryCapacity": 2462,
+      "gpuCapacity": 0,
+      "networkLatency": 7.5,
+      "networkBandwidth": 10000.0,
+      "description": "决策混沌节点"
+    },
+    {
+      "nodeId": "final-resort",
+      "computePower": 4.5,
+      "cpuCapacity": 1847,
+      "memoryCapacity": 3694,
+      "gpuCapacity": 0,
+      "networkLatency": 20.0,
+      "networkBandwidth": 4500.0,
+      "description": "最终手段节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.0003, 0.0006, 0.0012, 0.0025, 0.005, 0.01, 0.02],
+      [0.0003, 0, 0.003, 0.006, 0.012, 0.025, 0.05, 0.1],
+      [0.0006, 0.003, 0, 0.015, 0.03, 0.06, 0.12, 0.25],
+      [0.0012, 0.006, 0.015, 0, 0.08, 0.16, 0.32, 0.65],
+      [0.0025, 0.012, 0.03, 0.08, 0, 0.4, 0.8, 1.6],
+      [0.005, 0.025, 0.06, 0.16, 0.4, 0, 1.8, 3.6],
+      [0.01, 0.05, 0.12, 0.32, 0.8, 1.8, 0, 7.5],
+      [0.02, 0.1, 0.25, 0.65, 1.6, 3.6, 7.5, 0]
+    ]
+  }
+}

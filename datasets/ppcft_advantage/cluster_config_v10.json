@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "lightning-tiny",
+      "computePower": 50.0,
+      "cpuCapacity": 45,
+      "memoryCapacity": 100,
+      "gpuCapacity": 0,
+      "networkLatency": 0.05,
+      "networkBandwidth": 200000.0,
+      "description": "闪电般快速但极小容量"
+    },
+    {
+      "nodeId": "fast-limited", 
+      "computePower": 15.0,
+      "cpuCapacity": 150,
+      "memoryCapacity": 300,
+      "gpuCapacity": 0,
+      "networkLatency": 0.5,
+      "networkBandwidth": 15000.0,
+      "description": "快速但有限容量"
+    },
+    {
+      "nodeId": "moderate-spacious",
+      "computePower": 2.0,
+      "cpuCapacity": 800,
+      "memoryCapacity": 1500,
+      "gpuCapacity": 0,
+      "networkLatency": 10.0,
+      "networkBandwidth": 1000.0,
+      "description": "中等性能大容量"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.05, 0.1],
+      [0.05, 0, 0.5],
+      [0.1, 0.5, 0]
+    ]
+  }
+}

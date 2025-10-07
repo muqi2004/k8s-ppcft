@@ -1,0 +1,117 @@
+{
+  "nodes": [
+    {
+      "nodeId": "generated-node-0",
+      "computePower": 54.7,
+      "cpuCapacity": 322,
+      "memoryCapacity": 657,
+      "gpuCapacity": 449,
+      "networkLatency": 1.549,
+      "networkBandwidth": 38978.3,
+      "description": "Generated processor 0"
+    },
+    {
+      "nodeId": "generated-node-1",
+      "computePower": 118.3,
+      "cpuCapacity": 744,
+      "memoryCapacity": 1416,
+      "gpuCapacity": 611,
+      "networkLatency": 0.081,
+      "networkBandwidth": 29309.1,
+      "description": "Generated processor 1"
+    },
+    {
+      "nodeId": "generated-node-2",
+      "computePower": 49.2,
+      "cpuCapacity": 496,
+      "memoryCapacity": 1137,
+      "gpuCapacity": 306,
+      "networkLatency": 1.286,
+      "networkBandwidth": 146408.8,
+      "description": "Generated processor 2"
+    },
+    {
+      "nodeId": "generated-node-3",
+      "computePower": 149.3,
+      "cpuCapacity": 673,
+      "memoryCapacity": 752,
+      "gpuCapacity": 574,
+      "networkLatency": 1.747,
+      "networkBandwidth": 100574.4,
+      "description": "Generated processor 3"
+    },
+    {
+      "nodeId": "generated-node-4",
+      "computePower": 121.9,
+      "cpuCapacity": 771,
+      "memoryCapacity": 1302,
+      "gpuCapacity": 582,
+      "networkLatency": 0.82,
+      "networkBandwidth": 114226.6,
+      "description": "Generated processor 4"
+    },
+    {
+      "nodeId": "generated-node-5",
+      "computePower": 81.1,
+      "cpuCapacity": 556,
+      "memoryCapacity": 979,
+      "gpuCapacity": 776,
+      "networkLatency": 1.977,
+      "networkBandwidth": 161604.7,
+      "description": "Generated processor 5"
+    }
+  ],
+  "networkMatrix": {
+    "description": "Generated network matrix for 6 processors",
+    "matrix": [
+      [
+        0,
+        0.784,
+        0.469,
+        0.381,
+        0.671,
+        0.288
+      ],
+      [
+        0.012,
+        0,
+        0.521,
+        0.195,
+        0.6,
+        0.732
+      ],
+      [
+        0.154,
+        0.118,
+        0,
+        0.813,
+        0.171,
+        0.521
+      ],
+      [
+        0.403,
+        0.33,
+        0.896,
+        0,
+        0.198,
+        0.279
+      ],
+      [
+        0.479,
+        0.917,
+        0.139,
+        0.107,
+        0,
+        0.976
+      ],
+      [
+        0.024,
+        0.297,
+        0.239,
+        0.372,
+        0.913,
+        0
+      ]
+    ]
+  }
+}

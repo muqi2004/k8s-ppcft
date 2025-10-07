@@ -1,0 +1,117 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes}
+
+\begin{document}
+\begin{tikzpicture}[
+    % 节点样式定义
+    task/.style={rectangle, rounded corners=3pt, draw=blue!70, fill=blue!20, 
+                 minimum width=15mm, minimum height=8mm, font=\footnotesize, thick},
+    root/.style={rectangle, rounded corners=3pt, draw=green!70, fill=green!30, 
+                 minimum width=15mm, minimum height=8mm, font=\footnotesize, thick},
+    sink/.style={rectangle, rounded corners=3pt, draw=red!70, fill=red!30, 
+                 minimum width=15mm, minimum height=8mm, font=\footnotesize, thick},
+    % 边样式定义
+    edge/.style={-{Stealth[length=2mm]}, thick, blue!60},
+    % 通信成本标签样式
+    comm/.style={font=\tiny, fill=yellow!20, inner sep=1pt, rounded corners=1pt, draw=gray}
+]
+
+% 任务执行时间数据（从性能矩阵提取平均值）
+% T0: 28.3, T1: 28.2, T2: 13.3, T3: 30.8, T4: 12.7, T5: 37.4, T6: 46.8
+% T7: 6.2, T8: 36.5, T9: 48.8, T10: 41.2, T11: 7.0, T12: 2.5, T13: 14.5, T14: 3.3
+
+% 第一层：根节点
+\node[root] (t0) at (0, 0) {T0\\28.3};
+
+% 第二层：主要分支
+\node[task] (t1) at (-4, -2.5) {T1\\28.2};
+\node[task] (t2) at (0, -2.5) {T2\\13.3};
+\node[task] (t3) at (4, -2.5) {T3\\30.8};
+
+% 第三层：子分支
+\node[task] (t4) at (-6, -5) {T4\\12.7};
+\node[task] (t5) at (-4, -5) {T5\\37.4};
+\node[task] (t6) at (-2, -5) {T6\\46.8};
+
+\node[task] (t7) at (-1, -5) {T7\\6.2};
+\node[task] (t8) at (0, -5) {T8\\36.5};
+\node[task] (t9) at (1, -5) {T9\\48.8};
+
+\node[task] (t10) at (2, -5) {T10\\41.2};
+\node[task] (t11) at (4, -5) {T11\\7.0};
+\node[task] (t12) at (6, -5) {T12\\2.5};
+
+% 第四层：中间节点
+\node[task] (t13) at (-6, -7.5) {T13\\14.5};
+
+% 第五层：汇聚节点
+\node[sink] (t14) at (0, -10) {T14\\3.3};
+
+% 绘制边和通信成本
+% 从根节点T0出发的边
+\draw[edge] (t0) -- (t1) node[comm, midway, above left] {38};
+\draw[edge] (t0) -- (t2) node[comm, midway, right] {32};
+\draw[edge] (t0) -- (t3) node[comm, midway, above right] {40};
+
+% 从T1出发的边
+\draw[edge] (t1) -- (t4) node[comm, midway, above left] {37};
+\draw[edge] (t1) -- (t5) node[comm, midway, above] {33};
+\draw[edge] (t1) -- (t6) node[comm, midway, above right] {34};
+
+% 从T2出发的边
+\draw[edge] (t2) -- (t7) node[comm, midway, above left] {39};
+\draw[edge] (t2) -- (t8) node[comm, midway, above] {41};
+\draw[edge] (t2) -- (t9) node[comm, midway, above right] {43};
+
+% 从T3出发的边
+\draw[edge] (t3) -- (t10) node[comm, midway, above left] {38};
+\draw[edge] (t3) -- (t11) node[comm, midway, above] {40};
+\draw[edge] (t3) -- (t12) node[comm, midway, above right] {34};
+
+% 从T4到T13的边
+\draw[edge] (t4) -- (t13) node[comm, midway, left] {31};
+
+% 所有任务到汇聚节点T14的边
+\draw[edge] (t5) to[out=-45, in=135] node[comm, midway, above] {15} (t14);
+\draw[edge] (t6) to[out=-60, in=120] node[comm, midway, above] {14} (t14);
+\draw[edge] (t7) to[out=-75, in=105] node[comm, midway, above] {16} (t14);
+\draw[edge] (t8) -- node[comm, midway, right] {18} (t14);
+\draw[edge] (t9) to[out=-105, in=75] node[comm, midway, above] {19} (t14);
+\draw[edge] (t10) to[out=-120, in=60] node[comm, midway, above] {17} (t14);
+\draw[edge] (t11) to[out=-135, in=45] node[comm, midway, above] {21} (t14);
+\draw[edge] (t12) to[out=-150, in=30] node[comm, midway, above] {13} (t14);
+\draw[edge] (t13) to[out=-30, in=210] node[comm, midway, above] {15} (t14);
+
+% 添加图例
+\node[anchor=north west] at (-8, 1) {
+    \begin{minipage}{4cm}
+        \textbf{节点信息:}\\
+        \tikz \node[root, scale=0.4] {T\#\\time}; 根节点\\
+        \tikz \node[task, scale=0.4] {T\#\\time}; 计算任务\\
+        \tikz \node[sink, scale=0.4] {T\#\\time}; 汇聚节点\\
+        \\
+        \textbf{标签说明:}\\
+        T\# = 任务编号\\
+        time = 平均执行时间\\
+        边标签 = 通信成本
+    \end{minipage}
+};
+
+% 添加标题
+\node[anchor=south] at (0, 1.5) {\Large \textbf{Tree Workflow DAG}};
+\node[anchor=south] at (0, 1) {\large 15 Tasks, 4 Processors};
+
+% 添加处理器信息
+\node[anchor=north east] at (8, 1) {
+    \begin{minipage}{3.5cm}
+        \textbf{处理器配置:}\\
+        P0: 145.2 GFlops\\
+        P1: 23.7 GFlops\\
+        P2: 51.0 GFlops\\
+        P3: 90.3 GFlops
+    \end{minipage}
+};
+
+\end{tikzpicture}
+\end{document}

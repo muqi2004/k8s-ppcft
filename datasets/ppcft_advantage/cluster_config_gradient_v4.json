@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "hyper-limited",
+      "computePower": 50.0,
+      "cpuCapacity": 75,
+      "memoryCapacity": 150,
+      "gpuCapacity": 0,
+      "networkLatency": 0.1,
+      "networkBandwidth": 120000.0,
+      "description": "超级性能极限容量"
+    },
+    {
+      "nodeId": "fast-constrained", 
+      "computePower": 15.0,
+      "cpuCapacity": 200,
+      "memoryCapacity": 400,
+      "gpuCapacity": 0,
+      "networkLatency": 0.6,
+      "networkBandwidth": 18000.0,
+      "description": "快速但受限"
+    },
+    {
+      "nodeId": "normal-roomy",
+      "computePower": 4.0,
+      "cpuCapacity": 450,
+      "memoryCapacity": 900,
+      "gpuCapacity": 0,
+      "networkLatency": 6.0,
+      "networkBandwidth": 3000.0,
+      "description": "普通性能宽敞空间"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.1, 0.3],
+      [0.1, 0, 0.6],
+      [0.3, 0.6, 0]
+    ]
+  }
+}

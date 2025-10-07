@@ -1,0 +1,75 @@
+{
+  "nodes": [
+    {
+      "nodeId": "lightning",
+      "computePower": 200.0,
+      "cpuCapacity": 90,
+      "memoryCapacity": 180,
+      "gpuCapacity": 0,
+      "networkLatency": 0.005,
+      "networkBandwidth": 400000.0,
+      "description": "闪电节点"
+    },
+    {
+      "nodeId": "thunder", 
+      "computePower": 120.0,
+      "cpuCapacity": 180,
+      "memoryCapacity": 360,
+      "gpuCapacity": 0,
+      "networkLatency": 0.02,
+      "networkBandwidth": 120000.0,
+      "description": "雷电节点"
+    },
+    {
+      "nodeId": "storm",
+      "computePower": 70.0,
+      "cpuCapacity": 300,
+      "memoryCapacity": 600,
+      "gpuCapacity": 0,
+      "networkLatency": 0.08,
+      "networkBandwidth": 70000.0,
+      "description": "风暴节点"
+    },
+    {
+      "nodeId": "wind",
+      "computePower": 40.0,
+      "cpuCapacity": 450,
+      "memoryCapacity": 900,
+      "gpuCapacity": 0,
+      "networkLatency": 0.3,
+      "networkBandwidth": 40000.0,
+      "description": "风力节点"
+    },
+    {
+      "nodeId": "breeze",
+      "computePower": 22.0,
+      "cpuCapacity": 700,
+      "memoryCapacity": 1400,
+      "gpuCapacity": 0,
+      "networkLatency": 1.2,
+      "networkBandwidth": 22000.0,
+      "description": "微风节点"
+    },
+    {
+      "nodeId": "calm",
+      "computePower": 10.0,
+      "cpuCapacity": 1100,
+      "memoryCapacity": 2200,
+      "gpuCapacity": 0,
+      "networkLatency": 6.0,
+      "networkBandwidth": 10000.0,
+      "description": "平静节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.005, 0.01, 0.02, 0.04, 0.08],
+      [0.005, 0, 0.02, 0.04, 0.08, 0.16],
+      [0.01, 0.02, 0, 0.08, 0.16, 0.32],
+      [0.02, 0.04, 0.08, 0, 0.3, 0.6],
+      [0.04, 0.08, 0.16, 0.3, 0, 1.2],
+      [0.08, 0.16, 0.32, 0.6, 1.2, 0]
+    ]
+  }
+}

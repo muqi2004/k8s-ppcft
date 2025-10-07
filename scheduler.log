@@ -1,0 +1,4 @@
+🚨🚨🚨 MAIN FUNCTION STARTED 🚨🚨🚨
+🚨🚨🚨 FLAGS PARSED, PORT=8080 🚨🚨🚨
+I1005 03:18:37.751523   94714 main.go:53] "PPCFT_DEBUG_MARKER_MAIN_FUNCTION_STARTED: main函数开始执行，klog已初始化"
+F1005 03:18:37.751629   94714 main.go:58] 创建Kubernetes客户端失败: unable to load in-cluster configuration, KUBERNETES_SERVICE_HOST and KUBERNETES_SERVICE_PORT must be defined

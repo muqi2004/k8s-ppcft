@@ -1,0 +1,16 @@
+{
+  "workflow_type": "diamond",
+  "num_tasks": 14,
+  "num_processors": 4,
+  "generation_params": {
+    "comm_base": 43,
+    "computation_range": [
+      1.0,
+      50.0
+    ],
+    "processor_compute_range": [
+      20.0,
+      200.0
+    ]
+  }
+}

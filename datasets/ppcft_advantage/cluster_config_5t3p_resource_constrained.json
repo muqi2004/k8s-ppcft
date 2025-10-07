@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "resource-limited-1",
+      "computePower": 50.0,
+      "cpuCapacity": 120,
+      "memoryCapacity": 240,
+      "gpuCapacity": 120,
+      "networkLatency": 0.2,
+      "networkBandwidth": 50000.0,
+      "description": "资源受限节点1"
+    },
+    {
+      "nodeId": "resource-limited-2", 
+      "computePower": 40.0,
+      "cpuCapacity": 180,
+      "memoryCapacity": 360,
+      "gpuCapacity": 180,
+      "networkLatency": 0.3,
+      "networkBandwidth": 40000.0,
+      "description": "资源受限节点2"
+    },
+    {
+      "nodeId": "resource-abundant",
+      "computePower": 30.0,
+      "cpuCapacity": 300,
+      "memoryCapacity": 600,
+      "gpuCapacity": 300,
+      "networkLatency": 0.5,
+      "networkBandwidth": 30000.0,
+      "description": "资源充足节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.2, 0.4],
+      [0.2, 0, 0.3],
+      [0.4, 0.3, 0]
+    ]
+  }
+}

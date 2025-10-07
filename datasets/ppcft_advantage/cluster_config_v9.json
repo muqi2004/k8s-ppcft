@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "ultra-fast-constrained",
+      "computePower": 40.0,
+      "cpuCapacity": 50,
+      "memoryCapacity": 120,
+      "gpuCapacity": 0,
+      "networkLatency": 0.1,
+      "networkBandwidth": 100000.0,
+      "description": "超高性能极度受限节点"
+    },
+    {
+      "nodeId": "balanced-medium", 
+      "computePower": 10.0,
+      "cpuCapacity": 200,
+      "memoryCapacity": 400,
+      "gpuCapacity": 0,
+      "networkLatency": 1.0,
+      "networkBandwidth": 10000.0,
+      "description": "平衡性能中等容量节点"
+    },
+    {
+      "nodeId": "slow-abundant",
+      "computePower": 1.0,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 2000,
+      "gpuCapacity": 0,
+      "networkLatency": 20.0,
+      "networkBandwidth": 500.0,
+      "description": "低性能大容量节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.1, 0.2],
+      [0.1, 0, 1.0],
+      [0.2, 1.0, 0]
+    ]
+  }
+}

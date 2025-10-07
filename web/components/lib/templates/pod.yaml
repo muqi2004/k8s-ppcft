@@ -2,6 +2,12 @@ metadata:
   generateName: pod-
   namespace: default
   labels: {}
+  annotations:
+    # HEFT调度算法相关参数
+    heft.scheduler/task-cost: "100"        # 任务计算量
+    heft.scheduler/deadline: "300"         # 任务截止时间（秒）
+    heft.scheduler/priority: "normal"      # 任务优先级
+    heft.scheduler/estimated-runtime: "60" # 预估执行时间（秒）
 spec:
   containers:
     - name: pause

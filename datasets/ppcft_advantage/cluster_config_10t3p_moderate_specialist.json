@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "compute-preferred",
+      "computePower": 150.0,
+      "cpuCapacity": 400,
+      "memoryCapacity": 800,
+      "gpuCapacity": 200,
+      "networkLatency": 0.1,
+      "networkBandwidth": 100000.0,
+      "description": "计算偏向节点 - 但其他资源也可用"
+    },
+    {
+      "nodeId": "memory-preferred", 
+      "computePower": 80.0,
+      "cpuCapacity": 300,
+      "memoryCapacity": 1500,
+      "gpuCapacity": 300,
+      "networkLatency": 0.3,
+      "networkBandwidth": 60000.0,
+      "description": "内存偏向节点 - 但其他资源也可用"
+    },
+    {
+      "nodeId": "gpu-preferred",
+      "computePower": 100.0,
+      "cpuCapacity": 350,
+      "memoryCapacity": 700,
+      "gpuCapacity": 800,
+      "networkLatency": 0.2,
+      "networkBandwidth": 80000.0,
+      "description": "GPU偏向节点 - 但其他资源也可用"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.1, 0.15],
+      [0.1, 0, 0.3],
+      [0.15, 0.3, 0]
+    ]
+  }
+}

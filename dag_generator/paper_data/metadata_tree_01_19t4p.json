@@ -1,0 +1,17 @@
+{
+  "workflow_type": "tree",
+  "num_tasks": 19,
+  "num_processors": 4,
+  "generation_params": {
+    "comm_base": 35,
+    "computation_range": [
+      1.0,
+      50.0
+    ],
+    "processor_compute_range": [
+      20.0,
+      200.0
+    ],
+    "branch_factor": 3
+  }
+}

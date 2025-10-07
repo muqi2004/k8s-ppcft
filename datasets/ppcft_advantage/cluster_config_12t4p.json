@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "ultra-fast-micro",
+      "computePower": 60.0,
+      "cpuCapacity": 70,
+      "memoryCapacity": 140,
+      "gpuCapacity": 0,
+      "networkLatency": 0.05,
+      "networkBandwidth": 150000.0,
+      "description": "超高速微容量节点"
+    },
+    {
+      "nodeId": "high-perf-small", 
+      "computePower": 20.0,
+      "cpuCapacity": 180,
+      "memoryCapacity": 360,
+      "gpuCapacity": 0,
+      "networkLatency": 0.3,
+      "networkBandwidth": 25000.0,
+      "description": "高性能小容量节点"
+    },
+    {
+      "nodeId": "balanced-medium",
+      "computePower": 8.0,
+      "cpuCapacity": 320,
+      "memoryCapacity": 640,
+      "gpuCapacity": 0,
+      "networkLatency": 1.5,
+      "networkBandwidth": 8000.0,
+      "description": "平衡中等容量节点"
+    },
+    {
+      "nodeId": "slow-large",
+      "computePower": 2.0,
+      "cpuCapacity": 800,
+      "memoryCapacity": 1600,
+      "gpuCapacity": 0,
+      "networkLatency": 12.0,
+      "networkBandwidth": 1500.0,
+      "description": "低速大容量节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.05, 0.1, 0.2],
+      [0.05, 0, 0.3, 0.5],
+      [0.1, 0.3, 0, 1.5],
+      [0.2, 0.5, 1.5, 0]
+    ]
+  }
+}

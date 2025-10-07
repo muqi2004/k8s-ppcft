@@ -1,0 +1,30 @@
+\documentclass{article}
+\usepackage{tikz}
+\usepackage{xcolor}
+\usetikzlibrary{patterns}
+
+\begin{document}
+
+% 测试不同的pattern语法
+\begin{tikzpicture}
+
+% 方法1: 使用fill命令分别绘制pattern和边框
+\fill[pattern=north east lines, pattern color=red] (0,0) rectangle (2,1);
+\draw[black] (0,0) rectangle (2,1);
+\node at (1,0.5) {方法1};
+
+% 方法2: 使用postaction
+\draw[pattern=north east lines, pattern color=red, postaction={draw=black}] (3,0) rectangle (5,1);
+\node at (4,0.5) {方法2};
+
+% 方法3: 使用preaction和postaction
+\draw[preaction={fill=white}, pattern=north east lines, pattern color=red, postaction={draw=black}] (6,0) rectangle (8,1);
+\node at (7,0.5) {方法3};
+
+% 方法4: 直接在filldraw中使用
+\filldraw[pattern=north east lines, pattern color=red] (0,2) rectangle (2,3);
+\node at (1,2.5) {方法4};
+
+\end{tikzpicture}
+
+\end{document}

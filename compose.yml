@@ -50,6 +50,20 @@ services:
     ports:
     - "3000:3000"
     tty: true
+  heft-scheduler:
+    build:
+      context: ./simulator/heftscheduler
+      dockerfile: Dockerfile
+    container_name: heft-scheduler
+    restart: always
+    ports:
+      - "8080:8080"
+    environment:
+      - KUBE_API_SERVER_URL=http://simulator-cluster:3131
+    depends_on:
+      - simulator-cluster
+    networks:
+      - simulator-internal-network
   simulator-cluster:
     image: registry.k8s.io/kwok/cluster:v0.6.0-k8s.v1.30.2
     container_name: simulator-cluster

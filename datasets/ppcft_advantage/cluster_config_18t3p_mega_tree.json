@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "mega-tree-optimizer",
+      "computePower": 110.0,
+      "cpuCapacity": 350,
+      "memoryCapacity": 700,
+      "gpuCapacity": 350,
+      "networkLatency": 0.1,
+      "networkBandwidth": 110000.0,
+      "description": "巨树优化节点"
+    },
+    {
+      "nodeId": "branch-balancer", 
+      "computePower": 75.0,
+      "cpuCapacity": 330,
+      "memoryCapacity": 950,
+      "gpuCapacity": 330,
+      "networkLatency": 0.3,
+      "networkBandwidth": 75000.0,
+      "description": "分支平衡节点"
+    },
+    {
+      "nodeId": "leaf-collector",
+      "computePower": 45.0,
+      "cpuCapacity": 520,
+      "memoryCapacity": 1500,
+      "gpuCapacity": 520,
+      "networkLatency": 0.8,
+      "networkBandwidth": 45000.0,
+      "description": "叶子收集节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.1, 0.2],
+      [0.1, 0, 0.3],
+      [0.2, 0.3, 0]
+    ]
+  }
+}

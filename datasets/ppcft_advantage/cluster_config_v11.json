@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "hyper-constrained",
+      "computePower": 60.0,
+      "cpuCapacity": 40,
+      "memoryCapacity": 80,
+      "gpuCapacity": 0,
+      "networkLatency": 0.02,
+      "networkBandwidth": 500000.0,
+      "description": "超高性能超小容量"
+    },
+    {
+      "nodeId": "balanced-tight", 
+      "computePower": 12.0,
+      "cpuCapacity": 120,
+      "memoryCapacity": 250,
+      "gpuCapacity": 0,
+      "networkLatency": 0.3,
+      "networkBandwidth": 20000.0,
+      "description": "平衡性能紧张容量"
+    },
+    {
+      "nodeId": "slow-roomy",
+      "computePower": 1.5,
+      "cpuCapacity": 600,
+      "memoryCapacity": 1200,
+      "gpuCapacity": 0,
+      "networkLatency": 15.0,
+      "networkBandwidth": 800.0,
+      "description": "低速大容量"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.02, 0.05],
+      [0.02, 0, 0.3],
+      [0.05, 0.3, 0]
+    ]
+  }
+}

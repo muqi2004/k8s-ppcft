@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "ultimate-node-1",
+      "computePower": 116.0,
+      "cpuCapacity": 356,
+      "memoryCapacity": 712,
+      "gpuCapacity": 356,
+      "networkLatency": 0.088,
+      "networkBandwidth": 116000.0,
+      "description": "终极节点1"
+    },
+    {
+      "nodeId": "ultimate-node-2", 
+      "computePower": 79.0,
+      "cpuCapacity": 336,
+      "memoryCapacity": 895,
+      "gpuCapacity": 336,
+      "networkLatency": 0.24,
+      "networkBandwidth": 79000.0,
+      "description": "终极节点2"
+    },
+    {
+      "nodeId": "ultimate-node-3",
+      "computePower": 49.0,
+      "cpuCapacity": 515,
+      "memoryCapacity": 1295,
+      "gpuCapacity": 515,
+      "networkLatency": 0.62,
+      "networkBandwidth": 49000.0,
+      "description": "终极节点3"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.088, 0.176],
+      [0.088, 0, 0.24],
+      [0.176, 0.24, 0]
+    ]
+  }
+}

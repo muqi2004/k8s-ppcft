@@ -1,0 +1,89 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,calc}
+
+\begin{document}
+\begin{tikzpicture}[
+    % 节点样式
+    task/.style={circle, draw=blue!70, fill=blue!15, minimum size=10mm, font=\footnotesize, thick},
+    root/.style={circle, draw=green!70, fill=green!20, minimum size=12mm, font=\footnotesize, thick},
+    sink/.style={circle, draw=red!70, fill=red!20, minimum size=12mm, font=\footnotesize, thick},
+    % 边样式
+    edge/.style={-{Stealth[length=3mm]}, thick, gray!70, line width=1.2pt}
+]
+
+% 定义层间距离
+\def\layersep{2.5cm}
+\def\nodesep{1.8cm}
+
+% 第1层：根节点 (居中)
+\node[root] (T0) at (0, 4*\layersep) {T0};
+
+% 第2层：3个主分支 (完全对称)
+\node[task] (T1) at (-3*\nodesep, 3*\layersep) {T1};
+\node[task] (T2) at (0, 3*\layersep) {T2};
+\node[task] (T3) at (3*\nodesep, 3*\layersep) {T3};
+
+% 第3层：每个分支的子节点 (对称排列)
+% T1的子节点
+\node[task] (T4) at (-4.5*\nodesep, 2*\layersep) {T4};
+\node[task] (T5) at (-3*\nodesep, 2*\layersep) {T5};
+\node[task] (T6) at (-1.5*\nodesep, 2*\layersep) {T6};
+
+% T2的子节点
+\node[task] (T7) at (-0.5*\nodesep, 2*\layersep) {T7};
+\node[task] (T8) at (0, 2*\layersep) {T8};
+\node[task] (T9) at (0.5*\nodesep, 2*\layersep) {T9};
+
+% T3的子节点
+\node[task] (T10) at (1.5*\nodesep, 2*\layersep) {T10};
+\node[task] (T11) at (3*\nodesep, 2*\layersep) {T11};
+\node[task] (T12) at (4.5*\nodesep, 2*\layersep) {T12};
+
+% 第4层：中间节点
+\node[task] (T13) at (-4.5*\nodesep, \layersep) {T13};
+
+% 第5层：汇聚节点 (居中)
+\node[sink] (T14) at (0, 0) {T14};
+
+% 绘制边 - 第1层到第2层
+\draw[edge] (T0) -- (T1);
+\draw[edge] (T0) -- (T2);
+\draw[edge] (T0) -- (T3);
+
+% 绘制边 - 第2层到第3层
+\draw[edge] (T1) -- (T4);
+\draw[edge] (T1) -- (T5);
+\draw[edge] (T1) -- (T6);
+
+\draw[edge] (T2) -- (T7);
+\draw[edge] (T2) -- (T8);
+\draw[edge] (T2) -- (T9);
+
+\draw[edge] (T3) -- (T10);
+\draw[edge] (T3) -- (T11);
+\draw[edge] (T3) -- (T12);
+
+% 绘制边 - 第3层到第4层
+\draw[edge] (T4) -- (T13);
+
+% 绘制边 - 到汇聚节点 (使用平滑曲线避免交叉)
+\draw[edge] (T5) to[out=-45, in=135] (T14);
+\draw[edge] (T6) to[out=-60, in=120] (T14);
+\draw[edge] (T7) to[out=-75, in=105] (T14);
+\draw[edge] (T8) -- (T14);
+\draw[edge] (T9) to[out=-105, in=75] (T14);
+\draw[edge] (T10) to[out=-120, in=60] (T14);
+\draw[edge] (T11) to[out=-135, in=45] (T14);
+\draw[edge] (T12) to[out=-150, in=30] (T14);
+\draw[edge] (T13) to[out=-15, in=225] (T14);
+
+% 添加层标签
+\node[anchor=east, font=\small, color=gray] at (-6*\nodesep, 4*\layersep) {Layer 1};
+\node[anchor=east, font=\small, color=gray] at (-6*\nodesep, 3*\layersep) {Layer 2};
+\node[anchor=east, font=\small, color=gray] at (-6*\nodesep, 2*\layersep) {Layer 3};
+\node[anchor=east, font=\small, color=gray] at (-6*\nodesep, \layersep) {Layer 4};
+\node[anchor=east, font=\small, color=gray] at (-6*\nodesep, 0) {Layer 5};
+
+\end{tikzpicture}
+\end{document}

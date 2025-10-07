@@ -1,0 +1,31 @@
+{
+  "nodes": [
+    {
+      "nodeId": "super-fast-limited",
+      "computePower": 10.0,
+      "cpuCapacity": 200,
+      "memoryCapacity": 500,
+      "gpuCapacity": 0,
+      "networkLatency": 1.0,
+      "networkBandwidth": 10000.0,
+      "description": "超高性能但严重资源受限"
+    },
+    {
+      "nodeId": "slow-unlimited", 
+      "computePower": 1.0,
+      "cpuCapacity": 2000,
+      "memoryCapacity": 5000,
+      "gpuCapacity": 0,
+      "networkLatency": 20.0,
+      "networkBandwidth": 100.0,
+      "description": "低性能但资源充足"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 1],
+      [1, 0]
+    ]
+  }
+}

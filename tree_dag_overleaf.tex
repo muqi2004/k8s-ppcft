@@ -1,0 +1,102 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,shapes.geometric}
+
+\begin{document}
+\begin{tikzpicture}[
+    % 节点样式定义
+    task/.style={circle, draw=blue!70, fill=blue!20, minimum size=8mm, font=\footnotesize, thick},
+    root/.style={circle, draw=green!70, fill=green!30, minimum size=10mm, font=\footnotesize, thick},
+    sink/.style={circle, draw=red!70, fill=red!30, minimum size=10mm, font=\footnotesize, thick},
+    % 边样式定义
+    edge/.style={-{Stealth[length=3mm]}, thick, blue!60},
+    % 通信成本标签样式
+    comm/.style={font=\tiny, fill=white, inner sep=1pt, rounded corners=1pt}
+]
+
+% 第一层：根节点
+\node[root] (t0) at (0, 0) {T0};
+
+% 第二层：主要分支
+\node[task] (t1) at (-4, -2) {T1};
+\node[task] (t2) at (0, -2) {T2};
+\node[task] (t3) at (4, -2) {T3};
+
+% 第三层：子分支
+\node[task] (t4) at (-6, -4) {T4};
+\node[task] (t5) at (-4, -4) {T5};
+\node[task] (t6) at (-2, -4) {T6};
+
+\node[task] (t7) at (-1, -4) {T7};
+\node[task] (t8) at (0, -4) {T8};
+\node[task] (t9) at (1, -4) {T9};
+
+\node[task] (t10) at (2, -4) {T10};
+\node[task] (t11) at (4, -4) {T11};
+\node[task] (t12) at (6, -4) {T12};
+
+% 第四层：中间节点
+\node[task] (t13) at (-6, -6) {T13};
+
+% 第五层：汇聚节点
+\node[sink] (t14) at (0, -8) {T14};
+
+% 绘制边和通信成本
+% 从根节点T0出发的边
+\draw[edge] (t0) -- (t1) node[comm, midway, left] {38};
+\draw[edge] (t0) -- (t2) node[comm, midway, right] {32};
+\draw[edge] (t0) -- (t3) node[comm, midway, right] {40};
+
+% 从T1出发的边
+\draw[edge] (t1) -- (t4) node[comm, midway, left] {37};
+\draw[edge] (t1) -- (t5) node[comm, midway, above] {33};
+\draw[edge] (t1) -- (t6) node[comm, midway, right] {34};
+
+% 从T2出发的边
+\draw[edge] (t2) -- (t7) node[comm, midway, left] {39};
+\draw[edge] (t2) -- (t8) node[comm, midway, above] {41};
+\draw[edge] (t2) -- (t9) node[comm, midway, right] {43};
+
+% 从T3出发的边
+\draw[edge] (t3) -- (t10) node[comm, midway, left] {38};
+\draw[edge] (t3) -- (t11) node[comm, midway, above] {40};
+\draw[edge] (t3) -- (t12) node[comm, midway, right] {34};
+
+% 从T4到T13的边
+\draw[edge] (t4) -- (t13) node[comm, midway, left] {31};
+
+% 所有任务到汇聚节点T14的边
+\draw[edge] (t5) -- (t14) node[comm, midway, left] {15};
+\draw[edge] (t6) -- (t14) node[comm, midway, left] {14};
+\draw[edge] (t7) -- (t14) node[comm, midway, left] {16};
+\draw[edge] (t8) -- (t14) node[comm, midway, left] {18};
+\draw[edge] (t9) -- (t14) node[comm, midway, right] {19};
+\draw[edge] (t10) -- (t14) node[comm, midway, right] {17};
+\draw[edge] (t11) -- (t14) node[comm, midway, right] {21};
+\draw[edge] (t12) -- (t14) node[comm, midway, right] {13};
+\draw[edge] (t13) -- (t14) node[comm, midway, left] {15};
+
+% 添加图例
+\node[anchor=north west] at (-8, 1) {
+    \begin{minipage}{3cm}
+        \textbf{节点类型:}\\
+        \tikz \node[root, scale=0.6] {}; 根节点\\
+        \tikz \node[task, scale=0.6] {}; 计算任务\\
+        \tikz \node[sink, scale=0.6] {}; 汇聚节点\\
+        \\
+        \textbf{边标签:} 通信成本
+    \end{minipage}
+};
+
+% 添加标题
+\node[anchor=south] at (0, 1.5) {\Large \textbf{Tree DAG Workflow (15 Tasks, 4 Processors)}};
+
+% 添加层次标注
+\node[anchor=east, font=\small, gray] at (-8.5, 0) {Layer 1};
+\node[anchor=east, font=\small, gray] at (-8.5, -2) {Layer 2};
+\node[anchor=east, font=\small, gray] at (-8.5, -4) {Layer 3};
+\node[anchor=east, font=\small, gray] at (-8.5, -6) {Layer 4};
+\node[anchor=east, font=\small, gray] at (-8.5, -8) {Layer 5};
+
+\end{tikzpicture}
+\end{document}

@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "node-a",
+      "computePower": 25.0,
+      "cpuCapacity": 220,
+      "memoryCapacity": 440,
+      "gpuCapacity": 220,
+      "networkLatency": 1.0,
+      "networkBandwidth": 25000.0,
+      "description": "节点A - 低带宽"
+    },
+    {
+      "nodeId": "node-b", 
+      "computePower": 30.0,
+      "cpuCapacity": 210,
+      "memoryCapacity": 500,
+      "gpuCapacity": 210,
+      "networkLatency": 0.8,
+      "networkBandwidth": 30000.0,
+      "description": "节点B - 中等带宽"
+    },
+    {
+      "nodeId": "node-c",
+      "computePower": 35.0,
+      "cpuCapacity": 400,
+      "memoryCapacity": 800,
+      "gpuCapacity": 400,
+      "networkLatency": 0.6,
+      "networkBandwidth": 35000.0,
+      "description": "节点C - 高带宽"
+    },
+    {
+      "nodeId": "node-d",
+      "computePower": 40.0,
+      "cpuCapacity": 450,
+      "memoryCapacity": 900,
+      "gpuCapacity": 450,
+      "networkLatency": 0.4,
+      "networkBandwidth": 40000.0,
+      "description": "节点D - 超高带宽"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒) - 通信密集",
+    "matrix": [
+      [0, 1.0, 1.5, 2.0],
+      [1.0, 0, 0.8, 1.2],
+      [1.5, 0.8, 0, 0.6],
+      [2.0, 1.2, 0.6, 0]
+    ]
+  }
+}

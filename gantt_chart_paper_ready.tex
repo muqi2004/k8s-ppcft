@@ -1,0 +1,55 @@
+\begin{figure}[htbp]
+\centering
+\resizebox{0.5\textwidth}{!}{
+\begin{tikzpicture}[
+    server/.style={font=\small},
+    axis/.style={-{Stealth[length=2mm]}, thick}
+]
+
+% 绘制坐标轴
+\draw[axis] (0,0) -- (0,4) node[above] {Node};
+\draw[axis] (0,0) -- (11,0) node[right] {Time};
+
+% 时间刻度
+\foreach \x in {0,2,4,6,8,10} {
+    \draw (\x,0) -- (\x,-0.1) node[below] {\x};
+}
+
+% 服务器标签
+\node[server] at (-0.8,1) {$n_1$};
+\node[server] at (-0.8,2) {$n_2$};
+\node[server] at (-0.8,3) {$n_3$};
+
+% S1上的任务 - 浅蓝色填充
+\filldraw[fill=cyan!20, draw=black] (0,0.6) rectangle (3,1.4);
+\node[font=\footnotesize] at (1.5,1) {$\tau_0$};
+
+% S2上的任务 - 浅蓝色填充  
+\filldraw[fill=cyan!20, draw=black] (3.5,1.6) rectangle (5,2.4);
+\node[font=\footnotesize] at (4.25,2) {$\tau_1$};
+
+% S3上的任务
+% τ2 - 浅蓝色填充
+\filldraw[fill=cyan!20, draw=black] (5.3,2.6) rectangle (8.5,3.4);
+\node[font=\footnotesize] at (6.15,3) {$\tau_2$};
+% τ3 - 红色斜线填充 (手动绘制斜线)
+\begin{scope}
+\clip (6.5,2.6) rectangle (8,3.4);
+\foreach \i in {-2,-1.9,...,4} {
+    \draw[red, line width=0.8pt] (6.5+\i,2.6) -- (6.5+\i+0.8,3.4);
+}
+\end{scope}
+\draw[black] (6.5,2.6) rectangle (8,3.4);
+\node[font=\footnotesize] at (7.25,3) {$\tau_3^{'}$};
+
+\filldraw[fill=cyan!20, draw=black] (8.5,2.6) rectangle (10.3,3.4);
+\node[font=\footnotesize] at (9.25,3) {$\tau_3$};
+
+% 从τ3'上方中心到τ3的三段线箭头
+\draw[-{Stealth[length=2mm]}, thick] (7.25,3.4) -- (7.25,4) -- (9.25,4) -- (9.25,3.4);
+
+\end{tikzpicture}
+}
+\caption{Task Scheduling Gantt Chart on MEC Servers}
+\label{fig:gantt_chart}
+\end{figure}

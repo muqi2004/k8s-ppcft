@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "tree-optimizer",
+      "computePower": 140.0,
+      "cpuCapacity": 360,
+      "memoryCapacity": 720,
+      "gpuCapacity": 360,
+      "networkLatency": 0.06,
+      "networkBandwidth": 140000.0,
+      "description": "树形优化节点"
+    },
+    {
+      "nodeId": "branch-processor", 
+      "computePower": 95.0,
+      "cpuCapacity": 330,
+      "memoryCapacity": 850,
+      "gpuCapacity": 330,
+      "networkLatency": 0.18,
+      "networkBandwidth": 95000.0,
+      "description": "分支处理节点"
+    },
+    {
+      "nodeId": "leaf-handler",
+      "computePower": 65.0,
+      "cpuCapacity": 480,
+      "memoryCapacity": 1300,
+      "gpuCapacity": 480,
+      "networkLatency": 0.45,
+      "networkBandwidth": 65000.0,
+      "description": "叶子处理节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.06, 0.12],
+      [0.06, 0, 0.18],
+      [0.12, 0.18, 0]
+    ]
+  }
+}

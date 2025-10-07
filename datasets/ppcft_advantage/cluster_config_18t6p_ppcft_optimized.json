@@ -1,0 +1,75 @@
+{
+  "nodes": [
+    {
+      "nodeId": "bottleneck-fast",
+      "computePower": 180.0,
+      "cpuCapacity": 88,
+      "memoryCapacity": 176,
+      "gpuCapacity": 0,
+      "networkLatency": 0.02,
+      "networkBandwidth": 300000.0,
+      "description": "瓶颈但快速节点"
+    },
+    {
+      "nodeId": "conflict-medium", 
+      "computePower": 90.0,
+      "cpuCapacity": 175,
+      "memoryCapacity": 350,
+      "gpuCapacity": 0,
+      "networkLatency": 0.08,
+      "networkBandwidth": 90000.0,
+      "description": "冲突中等节点"
+    },
+    {
+      "nodeId": "resource-tight",
+      "computePower": 50.0,
+      "cpuCapacity": 290,
+      "memoryCapacity": 580,
+      "gpuCapacity": 0,
+      "networkLatency": 0.3,
+      "networkBandwidth": 50000.0,
+      "description": "资源紧张节点"
+    },
+    {
+      "nodeId": "comm-intensive",
+      "computePower": 28.0,
+      "cpuCapacity": 440,
+      "memoryCapacity": 880,
+      "gpuCapacity": 0,
+      "networkLatency": 1.0,
+      "networkBandwidth": 28000.0,
+      "description": "通信密集节点"
+    },
+    {
+      "nodeId": "scheduling-complex",
+      "computePower": 15.0,
+      "cpuCapacity": 680,
+      "memoryCapacity": 1360,
+      "gpuCapacity": 0,
+      "networkLatency": 3.5,
+      "networkBandwidth": 15000.0,
+      "description": "调度复杂节点"
+    },
+    {
+      "nodeId": "fallback-slow",
+      "computePower": 6.0,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 2000,
+      "gpuCapacity": 0,
+      "networkLatency": 12.0,
+      "networkBandwidth": 6000.0,
+      "description": "后备慢速节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.02, 0.04, 0.08, 0.16, 0.32],
+      [0.02, 0, 0.08, 0.16, 0.32, 0.64],
+      [0.04, 0.08, 0, 0.3, 0.6, 1.2],
+      [0.08, 0.16, 0.3, 0, 1.0, 2.0],
+      [0.16, 0.32, 0.6, 1.0, 0, 3.5],
+      [0.32, 0.64, 1.2, 2.0, 3.5, 0]
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "bio-compute-1",
+      "computePower": 2.4,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 4096,
+      "gpuCapacity": 0,
+      "networkLatency": 2.0,
+      "networkBandwidth": 1100.0,
+      "description": "生物信息学计算节点1"
+    },
+    {
+      "nodeId": "bio-compute-2",
+      "computePower": 2.2,
+      "cpuCapacity": 800,
+      "memoryCapacity": 3072,
+      "gpuCapacity": 0,
+      "networkLatency": 2.2,
+      "networkBandwidth": 1000.0,
+      "description": "生物信息学计算节点2"
+    },
+    {
+      "nodeId": "memory-server",
+      "computePower": 1.8,
+      "cpuCapacity": 600,
+      "memoryCapacity": 8192,
+      "gpuCapacity": 0,
+      "networkLatency": 3.0,
+      "networkBandwidth": 800.0,
+      "description": "大内存服务器"
+    },
+    {
+      "nodeId": "analysis-node",
+      "computePower": 2.8,
+      "cpuCapacity": 1200,
+      "memoryCapacity": 2048,
+      "gpuCapacity": 0,
+      "networkLatency": 1.8,
+      "networkBandwidth": 1300.0,
+      "description": "数据分析节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 10, 14, 9],
+      [10, 0, 12, 11],
+      [14, 12, 0, 16],
+      [9, 11, 16, 0]
+    ]
+  }
+}

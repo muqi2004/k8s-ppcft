@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "speed-demon",
+      "computePower": 55.0,
+      "cpuCapacity": 90,
+      "memoryCapacity": 180,
+      "gpuCapacity": 0,
+      "networkLatency": 0.04,
+      "networkBandwidth": 140000.0,
+      "description": "速度恶魔增强版"
+    },
+    {
+      "nodeId": "power-house", 
+      "computePower": 25.0,
+      "cpuCapacity": 240,
+      "memoryCapacity": 480,
+      "gpuCapacity": 0,
+      "networkLatency": 0.25,
+      "networkBandwidth": 25000.0,
+      "description": "动力之家增强版"
+    },
+    {
+      "nodeId": "work-horse",
+      "computePower": 9.0,
+      "cpuCapacity": 400,
+      "memoryCapacity": 800,
+      "gpuCapacity": 0,
+      "networkLatency": 1.2,
+      "networkBandwidth": 9000.0,
+      "description": "工作马增强版"
+    },
+    {
+      "nodeId": "heavy-lifter",
+      "computePower": 2.2,
+      "cpuCapacity": 1200,
+      "memoryCapacity": 2400,
+      "gpuCapacity": 0,
+      "networkLatency": 12.0,
+      "networkBandwidth": 1800.0,
+      "description": "重型起重机增强版"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.04, 0.08, 0.15],
+      [0.04, 0, 0.25, 0.5],
+      [0.08, 0.25, 0, 1.2],
+      [0.15, 0.5, 1.2, 0]
+    ]
+  }
+}

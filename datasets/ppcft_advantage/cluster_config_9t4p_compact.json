@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "compact-node-1",
+      "computePower": 145.0,
+      "cpuCapacity": 370,
+      "memoryCapacity": 740,
+      "gpuCapacity": 370,
+      "networkLatency": 0.045,
+      "networkBandwidth": 145000.0,
+      "description": "紧凑节点1"
+    },
+    {
+      "nodeId": "compact-node-2", 
+      "computePower": 100.0,
+      "cpuCapacity": 350,
+      "memoryCapacity": 930,
+      "gpuCapacity": 350,
+      "networkLatency": 0.16,
+      "networkBandwidth": 100000.0,
+      "description": "紧凑节点2"
+    },
+    {
+      "nodeId": "compact-node-3",
+      "computePower": 70.0,
+      "cpuCapacity": 510,
+      "memoryCapacity": 1320,
+      "gpuCapacity": 510,
+      "networkLatency": 0.4,
+      "networkBandwidth": 70000.0,
+      "description": "紧凑节点3"
+    },
+    {
+      "nodeId": "compact-node-4",
+      "computePower": 45.0,
+      "cpuCapacity": 730,
+      "memoryCapacity": 1820,
+      "gpuCapacity": 730,
+      "networkLatency": 0.95,
+      "networkBandwidth": 45000.0,
+      "description": "紧凑节点4"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.045, 0.09, 0.18],
+      [0.045, 0, 0.16, 0.32],
+      [0.09, 0.16, 0, 0.4],
+      [0.18, 0.32, 0.4, 0]
+    ]
+  }
+}

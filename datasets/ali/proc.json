@@ -1,0 +1,124 @@
+{
+  "nodes": [
+    {
+    "nodeId": "cpu-node-0",
+    "computePower": 7.3,
+    "cpuCapacity": 53,
+    "memoryCapacity": 243600,
+    "gpuCapacity": 15,
+    "networkLatency": 0,
+    "networkBandwidth": 6.3,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-1",
+    "computePower": 9.6,
+    "cpuCapacity": 260,
+    "memoryCapacity": 599509,
+    "gpuCapacity": 11,
+    "networkLatency": 0,
+    "networkBandwidth": 4.8,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-2",
+    "computePower": 2.1,
+    "cpuCapacity": 20,
+    "memoryCapacity": 157847,
+    "gpuCapacity": 20,
+    "networkLatency": 0,
+    "networkBandwidth": 7.2,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-3",
+    "computePower": 6.8,
+    "cpuCapacity": 177,
+    "memoryCapacity": 220884,
+    "gpuCapacity": 3,
+    "networkLatency": 0,
+    "networkBandwidth": 3.5,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-4",
+    "computePower": 4.5,
+    "cpuCapacity": 23,
+    "memoryCapacity": 646412,
+    "gpuCapacity": 3,
+    "networkLatency": 0,
+    "networkBandwidth": 8.1,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-5",
+    "computePower": 3.7,
+    "cpuCapacity": 9,
+    "memoryCapacity": 54245,
+    "gpuCapacity": 9,
+    "networkLatency": 0,
+    "networkBandwidth": 2.4,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-6",
+    "computePower": 8.2,
+    "cpuCapacity": 37,
+    "memoryCapacity": 554126,
+    "gpuCapacity": 7,
+    "networkLatency": 0,
+    "networkBandwidth": 9.6,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-7",
+    "computePower": 9.1,
+    "cpuCapacity": 220,
+    "memoryCapacity": 579540,
+    "gpuCapacity": 18,
+    "networkLatency": 0,
+    "networkBandwidth": 5.9,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-8",
+    "computePower": 5.4,
+    "cpuCapacity": 81,
+    "memoryCapacity": 40850,
+    "gpuCapacity": 8,
+    "networkLatency": 0,
+    "networkBandwidth": 1.3,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-9",
+    "computePower": 1.9,
+    "cpuCapacity": 20,
+    "memoryCapacity": 314004,
+    "gpuCapacity": 1,
+    "networkLatency": 0,
+    "networkBandwidth": 7.7,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-10",
+    "computePower": 7.8,
+    "cpuCapacity": 90,
+    "memoryCapacity": 1468,
+    "gpuCapacity": 17,
+    "networkLatency": 0,
+    "networkBandwidth": 6.4,
+    "description": "CPU优化节点"
+  },
+  {
+    "nodeId": "cpu-node-11",
+    "computePower": 6.3,
+    "cpuCapacity": 149,
+    "memoryCapacity": 347393,
+    "gpuCapacity": 4,
+    "networkLatency": 0,
+    "networkBandwidth": 3.9,
+    "description": "CPU优化节点"
+  }
+  ]
+}

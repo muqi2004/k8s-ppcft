@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "bottleneck-node",
+      "computePower": 8.0,
+      "cpuCapacity": 300,
+      "memoryCapacity": 800,
+      "gpuCapacity": 0,
+      "networkLatency": 2.0,
+      "networkBandwidth": 5000.0,
+      "description": "超高性能瓶颈节点"
+    },
+    {
+      "nodeId": "balanced-node-1", 
+      "computePower": 2.0,
+      "cpuCapacity": 600,
+      "memoryCapacity": 1500,
+      "gpuCapacity": 0,
+      "networkLatency": 8.0,
+      "networkBandwidth": 1000.0,
+      "description": "平衡节点1"
+    },
+    {
+      "nodeId": "balanced-node-2",
+      "computePower": 2.0,
+      "cpuCapacity": 600,
+      "memoryCapacity": 1500,
+      "gpuCapacity": 0,
+      "networkLatency": 8.0,
+      "networkBandwidth": 1000.0,
+      "description": "平衡节点2"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 2, 2],
+      [2, 0, 8],
+      [2, 8, 0]
+    ]
+  }
+}

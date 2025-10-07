@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "compute-only",
+      "computePower": 400.0,
+      "cpuCapacity": 700,
+      "memoryCapacity": 200,
+      "gpuCapacity": 0,
+      "networkLatency": 0.02,
+      "networkBandwidth": 200000.0,
+      "description": "纯计算节点 - 内存极小"
+    },
+    {
+      "nodeId": "memory-only", 
+      "computePower": 20.0,
+      "cpuCapacity": 100,
+      "memoryCapacity": 4000,
+      "gpuCapacity": 0,
+      "networkLatency": 2.0,
+      "networkBandwidth": 20000.0,
+      "description": "纯内存节点 - CPU极弱"
+    },
+    {
+      "nodeId": "gpu-only",
+      "computePower": 40.0,
+      "cpuCapacity": 150,
+      "memoryCapacity": 300,
+      "gpuCapacity": 2000,
+      "networkLatency": 0.5,
+      "networkBandwidth": 40000.0,
+      "description": "纯GPU节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.02, 0.1],
+      [0.02, 0, 2.0],
+      [0.1, 2.0, 0]
+    ]
+  }
+}

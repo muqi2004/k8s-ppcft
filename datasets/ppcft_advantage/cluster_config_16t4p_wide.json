@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "wide-optimizer",
+      "computePower": 130.0,
+      "cpuCapacity": 345,
+      "memoryCapacity": 690,
+      "gpuCapacity": 345,
+      "networkLatency": 0.07,
+      "networkBandwidth": 130000.0,
+      "description": "宽度优化节点"
+    },
+    {
+      "nodeId": "parallel-handler", 
+      "computePower": 95.0,
+      "cpuCapacity": 330,
+      "memoryCapacity": 850,
+      "gpuCapacity": 330,
+      "networkLatency": 0.18,
+      "networkBandwidth": 95000.0,
+      "description": "并行处理节点"
+    },
+    {
+      "nodeId": "conflict-resolver",
+      "computePower": 70.0,
+      "cpuCapacity": 480,
+      "memoryCapacity": 1100,
+      "gpuCapacity": 480,
+      "networkLatency": 0.4,
+      "networkBandwidth": 70000.0,
+      "description": "冲突解决节点"
+    },
+    {
+      "nodeId": "resource-manager",
+      "computePower": 45.0,
+      "cpuCapacity": 650,
+      "memoryCapacity": 1500,
+      "gpuCapacity": 650,
+      "networkLatency": 1.0,
+      "networkBandwidth": 45000.0,
+      "description": "资源管理节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.07, 0.14, 0.28],
+      [0.07, 0, 0.18, 0.36],
+      [0.14, 0.18, 0, 0.4],
+      [0.28, 0.36, 0.4, 0]
+    ]
+  }
+}

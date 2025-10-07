@@ -1,0 +1,4 @@
+3
+0 100.0 512 100 0 ubuntu:20.04
+1 200.0 1024 200 1 tensorflow/tensorflow:latest-gpu
+2 150.0 768 150 0 nginx:latest

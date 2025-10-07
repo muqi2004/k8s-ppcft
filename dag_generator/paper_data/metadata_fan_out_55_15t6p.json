@@ -1,0 +1,16 @@
+{
+  "workflow_type": "fan_out",
+  "num_tasks": 15,
+  "num_processors": 6,
+  "generation_params": {
+    "comm_base": 35,
+    "computation_range": [
+      1.0,
+      50.0
+    ],
+    "processor_compute_range": [
+      20.0,
+      200.0
+    ]
+  }
+}

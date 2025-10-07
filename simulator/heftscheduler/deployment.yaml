@@ -1,0 +1,173 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: heft-scheduler
+  namespace: kube-system
+  labels:
+    app: heft-scheduler
+    component: scheduler
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: heft-scheduler
+  template:
+    metadata:
+      labels:
+        app: heft-scheduler
+        component: scheduler
+    spec:
+      serviceAccountName: heft-scheduler
+      containers:
+      - name: heft-scheduler
+        image: heft-scheduler:latest
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080
+          name: http
+        - containerPort: 9090
+          name: metrics
+        env:
+        - name: KUBERNETES_NAMESPACE
+          valueFrom:
+            fieldRef:
+              fieldPath: metadata.namespace
+        command:
+        - ./heft-scheduler
+        args:
+        - --scheduling-interval=30s
+        - --max-batch-size=50
+        - --enable-two-stage=true
+        - --v=2
+        resources:
+          requests:
+            cpu: 100m
+            memory: 128Mi
+          limits:
+            cpu: 500m
+            memory: 512Mi
+        livenessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 30
+          periodSeconds: 10
+        readinessProbe:
+          httpGet:
+            path: /health
+            port: 8080
+          initialDelaySeconds: 5
+          periodSeconds: 5
+        volumeMounts:
+        - name: config
+          mountPath: /root/config.yaml
+          subPath: config.yaml
+          readOnly: true
+      volumes:
+      - name: config
+        configMap:
+          name: heft-scheduler-config
+      tolerations:
+      - key: node-role.kubernetes.io/master
+        operator: Exists
+        effect: NoSchedule
+      - key: node-role.kubernetes.io/control-plane
+        operator: Exists
+        effect: NoSchedule
+      nodeSelector:
+        kubernetes.io/os: linux
+
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata:
+  name: heft-scheduler
+  namespace: kube-system
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: heft-scheduler
+rules:
+- apiGroups: [""]
+  resources: ["pods"]
+  verbs: ["get", "list", "watch", "update", "patch"]
+- apiGroups: [""]
+  resources: ["nodes"]
+  verbs: ["get", "list", "watch"]
+- apiGroups: [""]
+  resources: ["events"]
+  verbs: ["create", "patch", "update"]
+
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  name: heft-scheduler
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: heft-scheduler
+subjects:
+- kind: ServiceAccount
+  name: heft-scheduler
+  namespace: kube-system
+
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: heft-scheduler-config
+  namespace: kube-system
+data:
+  config.yaml: |
+    # HEFT调度器配置文件
+    apiVersion: heft-scheduler/v1alpha1
+    kind: HEFTSchedulerConfiguration
+    
+    # 服务器配置
+    server:
+      port: 8080
+      logLevel: info
+    
+    # 调度配置
+    scheduling:
+      enableTwoStageScheduling: true
+      schedulingInterval: 30
+      maxBatchSize: 50
+      considerDependencies: true
+      networkTopologyWeight: 0.3
+      loadBalanceWeight: 0.2
+    
+    # HEFT算法参数
+    heft:
+      defaultTaskCost: 100.0
+      defaultNetworkLatency: 5.0
+      defaultComputePower: 1.0
+      defaultDeadline: 300
+    
+    # 监控配置
+    monitoring:
+      enableMetrics: true
+      metricsPort: 9090
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: heft-scheduler
+  namespace: kube-system
+  labels:
+    app: heft-scheduler
+spec:
+  selector:
+    app: heft-scheduler
+  ports:
+  - name: http
+    port: 8080
+    targetPort: 8080
+  - name: metrics
+    port: 9090
+    targetPort: 9090
+  type: ClusterIP

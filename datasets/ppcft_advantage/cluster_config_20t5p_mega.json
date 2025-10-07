@@ -1,0 +1,64 @@
+{
+  "nodes": [
+    {
+      "nodeId": "mega-node-1",
+      "computePower": 150.0,
+      "cpuCapacity": 380,
+      "memoryCapacity": 760,
+      "gpuCapacity": 380,
+      "networkLatency": 0.04,
+      "networkBandwidth": 150000.0,
+      "description": "巨型节点1"
+    },
+    {
+      "nodeId": "mega-node-2", 
+      "computePower": 105.0,
+      "cpuCapacity": 360,
+      "memoryCapacity": 950,
+      "gpuCapacity": 360,
+      "networkLatency": 0.15,
+      "networkBandwidth": 105000.0,
+      "description": "巨型节点2"
+    },
+    {
+      "nodeId": "mega-node-3",
+      "computePower": 75.0,
+      "cpuCapacity": 520,
+      "memoryCapacity": 1350,
+      "gpuCapacity": 520,
+      "networkLatency": 0.35,
+      "networkBandwidth": 75000.0,
+      "description": "巨型节点3"
+    },
+    {
+      "nodeId": "mega-node-4",
+      "computePower": 50.0,
+      "cpuCapacity": 750,
+      "memoryCapacity": 1850,
+      "gpuCapacity": 750,
+      "networkLatency": 0.8,
+      "networkBandwidth": 50000.0,
+      "description": "巨型节点4"
+    },
+    {
+      "nodeId": "mega-node-5",
+      "computePower": 30.0,
+      "cpuCapacity": 1100,
+      "memoryCapacity": 2500,
+      "gpuCapacity": 1100,
+      "networkLatency": 2.0,
+      "networkBandwidth": 30000.0,
+      "description": "巨型节点5"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.04, 0.08, 0.16, 0.32],
+      [0.04, 0, 0.15, 0.3, 0.6],
+      [0.08, 0.15, 0, 0.35, 0.7],
+      [0.16, 0.3, 0.35, 0, 0.8],
+      [0.32, 0.6, 0.7, 0.8, 0]
+    ]
+  }
+}

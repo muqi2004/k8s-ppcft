@@ -1,0 +1,57 @@
+% 最简单的红色斜线填充方法
+% 在您的论文中使用前，请确保导言区包含以下包：
+% \usepackage{tikz}
+% \usepackage{xcolor}
+% \usepackage{graphicx}
+% \usetikzlibrary{patterns,arrows.meta}
+
+\begin{figure}[htbp]
+\centering
+\resizebox{0.5\textwidth}{!}{
+\begin{tikzpicture}[
+    server/.style={font=\small},
+    axis/.style={-{Stealth[length=2mm]}, thick}
+]
+
+% 绘制坐标轴
+\draw[axis] (0,0) -- (0,4) node[above] {Node};
+\draw[axis] (0,0) -- (11,0) node[right] {Time};
+
+% 时间刻度
+\foreach \x in {0,2,4,6,8,10} {
+    \draw (\x,0) -- (\x,-0.1) node[below] {\x};
+}
+
+% 服务器标签
+\node[server] at (-0.8,1) {$n_1$};
+\node[server] at (-0.8,2) {$n_2$};
+\node[server] at (-0.8,3) {$n_3$};
+
+% S1上的任务 - 浅蓝色填充
+\filldraw[fill=cyan!20, draw=black] (0,0.6) rectangle (3,1.4);
+\node[font=\footnotesize] at (1.5,1) {$\tau_0$};
+
+% S2上的任务 - 浅蓝色填充  
+\filldraw[fill=cyan!20, draw=black] (3.5,1.6) rectangle (5,2.4);
+\node[font=\footnotesize] at (4.25,2) {$\tau_1$};
+
+% S3上的任务
+% τ2 - 浅蓝色填充
+\filldraw[fill=cyan!20, draw=black] (5.3,2.6) rectangle (7,3.4);
+\node[font=\footnotesize] at (6.15,3) {$\tau_2$};
+
+% τ3 - 红色斜线填充 (最简单方法)
+\begin{scope}
+\clip (6.5,2.6) rectangle (8,3.4);
+\foreach \i in {0,0.1,...,3} {
+    \draw[red, thick] (6.5+\i,2.6) -- (6.5+\i+1.5,4.1);
+}
+\end{scope}
+\draw[black] (6.5,2.6) rectangle (8,3.4);
+\node[font=\footnotesize] at (7.25,3) {$\tau_3$};
+
+\end{tikzpicture}
+}
+\caption{Task Scheduling Gantt Chart with Manual Hatching}
+\label{fig:gantt_chart}
+\end{figure}

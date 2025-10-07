@@ -1,0 +1,41 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug HEFT Scheduler",
+            "type": "go",
+            "request": "launch",
+            "mode": "auto",
+            "program": "${workspaceFolder}/simulator/heftscheduler/cmd/main.go",
+            "env": {
+                "KUBE_API_SERVER_URL": "http://localhost:3131"
+            },
+            "args": [],
+            "showLog": true,
+            "trace": "verbose"
+        },
+        {
+            "name": "Debug HEFT Scheduler (attach to running)",
+            "type": "go",
+            "request": "attach",
+            "mode": "remote",
+            "remotePath": "",
+            "port": 2345,
+            "host": "127.0.0.1",
+            "showLog": true
+        },
+        {
+            "name": "Test HEFT Algorithm",
+            "type": "go",
+            "request": "launch",
+            "mode": "test",
+            "program": "${workspaceFolder}/simulator/heftscheduler/pkg",
+            "args": [
+                "-test.v",
+                "-test.run",
+                "TestDAGScheduler"
+            ],
+            "showLog": true
+        }
+    ]
+}

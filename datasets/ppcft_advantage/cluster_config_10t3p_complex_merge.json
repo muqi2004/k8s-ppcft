@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "compute-intensive",
+      "computePower": 80.0,
+      "cpuCapacity": 340,
+      "memoryCapacity": 680,
+      "gpuCapacity": 340,
+      "networkLatency": 0.8,
+      "networkBandwidth": 80000.0,
+      "description": "计算密集型节点"
+    },
+    {
+      "nodeId": "network-optimized", 
+      "computePower": 40.0,
+      "cpuCapacity": 320,
+      "memoryCapacity": 900,
+      "gpuCapacity": 320,
+      "networkLatency": 0.1,
+      "networkBandwidth": 150000.0,
+      "description": "网络优化节点"
+    },
+    {
+      "nodeId": "balanced-node",
+      "computePower": 60.0,
+      "cpuCapacity": 650,
+      "memoryCapacity": 1300,
+      "gpuCapacity": 650,
+      "networkLatency": 0.3,
+      "networkBandwidth": 100000.0,
+      "description": "平衡节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.8, 1.2],
+      [0.8, 0, 0.1],
+      [1.2, 0.1, 0]
+    ]
+  }
+}

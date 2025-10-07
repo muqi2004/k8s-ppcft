@@ -1,0 +1,71 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta}
+
+\begin{document}
+\begin{tikzpicture}[
+    ->, 
+    >=Stealth, 
+    node distance=1.5cm and 1.5cm,
+    task/.style={circle, draw, minimum size=8mm, inner sep=0pt, font=\small, fill=white}
+]
+
+% 第1层：根节点
+\node[task] (n0) at (6,10) {0};
+
+% 第2层：3个主分支
+\node[task] (n1) at (2,8) {1};
+\node[task] (n2) at (6,8) {2};
+\node[task] (n3) at (10,8) {3};
+
+% 第3层：前6个子节点
+\node[task] (n4) at (0,6) {4};
+\node[task] (n5) at (2,6) {5};
+\node[task] (n6) at (4,6) {6};
+
+\node[task] (n7) at (6,6) {7};
+\node[task] (n8) at (8,6) {8};
+\node[task] (n9) at (10,6) {9};
+
+% 第4层：后3个子节点
+\node[task] (n10) at (4,4) {10};
+\node[task] (n11) at (6,4) {11};
+\node[task] (n12) at (8,4) {12};
+
+% 第5层：中间节点
+\node[task] (n13) at (0,2) {13};
+
+% 第6层：汇聚节点
+\node[task] (n14) at (6,0) {14};
+
+% 边定义
+\draw (n0) -- (n1);
+\draw (n0) -- (n2);
+\draw (n0) -- (n3);
+
+\draw (n1) -- (n4);
+\draw (n1) -- (n5);
+\draw (n1) -- (n6);
+
+\draw (n2) -- (n7);
+\draw (n2) -- (n8);
+\draw (n2) -- (n9);
+
+\draw (n3) -- (n10);
+\draw (n3) -- (n11);
+\draw (n3) -- (n12);
+
+\draw (n4) -- (n13);
+
+\draw (n5) -- (n14);
+\draw (n6) -- (n14);
+\draw (n7) -- (n14);
+\draw (n8) -- (n14);
+\draw (n9) -- (n14);
+\draw (n10) -- (n14);
+\draw (n11) -- (n14);
+\draw (n12) -- (n14);
+\draw (n13) -- (n14);
+
+\end{tikzpicture}
+\end{document}

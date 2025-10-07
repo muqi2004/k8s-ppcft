@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "ultimate-optimizer",
+      "computePower": 95.0,
+      "cpuCapacity": 355,
+      "memoryCapacity": 710,
+      "gpuCapacity": 355,
+      "networkLatency": 0.15,
+      "networkBandwidth": 95000.0,
+      "description": "终极优化节点"
+    },
+    {
+      "nodeId": "complexity-handler", 
+      "computePower": 65.0,
+      "cpuCapacity": 335,
+      "memoryCapacity": 1000,
+      "gpuCapacity": 335,
+      "networkLatency": 0.4,
+      "networkBandwidth": 65000.0,
+      "description": "复杂度处理节点"
+    },
+    {
+      "nodeId": "final-processor",
+      "computePower": 35.0,
+      "cpuCapacity": 550,
+      "memoryCapacity": 1700,
+      "gpuCapacity": 550,
+      "networkLatency": 1.2,
+      "networkBandwidth": 35000.0,
+      "description": "最终处理节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.15, 0.3],
+      [0.15, 0, 0.4],
+      [0.3, 0.4, 0]
+    ]
+  }
+}

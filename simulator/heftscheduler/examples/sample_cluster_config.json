@@ -1,0 +1,46 @@
+{
+  "nodes": [
+    {
+      "nodeId": "high-performance-node",
+      "computePower": 2.0,
+      "networkLatency": 5.0,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 2048,
+      "gpuCapacity": 0,
+      "description": "高性能计算节点（无GPU）"
+    },
+    {
+      "nodeId": "gpu-node",
+      "computePower": 3.0,
+      "networkLatency": 8.0,
+      "cpuCapacity": 1000,
+      "memoryCapacity": 2048,
+      "gpuCapacity": 4,
+      "description": "GPU加速节点（4个GPU）"
+    },
+    {
+      "nodeId": "high-gpu-node",
+      "computePower": 4.0,
+      "networkLatency": 6.0,
+      "cpuCapacity": 2000,
+      "memoryCapacity": 2048,
+      "gpuCapacity": 8,
+      "description": "高性能GPU节点（8个GPU）"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 5, 20, 8, 6],
+      [5, 0, 15, 12, 10],
+      [20, 15, 0, 25, 22],
+      [8, 12, 25, 0, 7],
+      [6, 10, 22, 7, 0]
+    ]
+  },
+  "metadata": {
+    "version": "1.0",
+    "description": "示例处理器集群配置",
+    "created": "2025-09-27T08:15:46.468Z"
+  }
+}

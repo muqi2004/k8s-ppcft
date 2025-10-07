@@ -1,0 +1,42 @@
+{
+  "nodes": [
+    {
+      "nodeId": "paper-node-fast",
+      "computePower": 135.0,
+      "cpuCapacity": 360,
+      "memoryCapacity": 720,
+      "gpuCapacity": 360,
+      "networkLatency": 0.06,
+      "networkBandwidth": 135000.0,
+      "description": "论文快速节点"
+    },
+    {
+      "nodeId": "paper-node-medium", 
+      "computePower": 90.0,
+      "cpuCapacity": 340,
+      "memoryCapacity": 900,
+      "gpuCapacity": 340,
+      "networkLatency": 0.2,
+      "networkBandwidth": 90000.0,
+      "description": "论文中等节点"
+    },
+    {
+      "nodeId": "paper-node-slow",
+      "computePower": 55.0,
+      "cpuCapacity": 520,
+      "memoryCapacity": 1400,
+      "gpuCapacity": 520,
+      "networkLatency": 0.55,
+      "networkBandwidth": 55000.0,
+      "description": "论文慢速节点"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.06, 0.12],
+      [0.06, 0, 0.2],
+      [0.12, 0.2, 0]
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "nodes": [
+    {
+      "nodeId": "lightning-constrained",
+      "computePower": 45.0,
+      "cpuCapacity": 80,
+      "memoryCapacity": 160,
+      "gpuCapacity": 0,
+      "networkLatency": 0.08,
+      "networkBandwidth": 100000.0,
+      "description": "闪电速度受限容量"
+    },
+    {
+      "nodeId": "turbo-tight", 
+      "computePower": 18.0,
+      "cpuCapacity": 200,
+      "memoryCapacity": 400,
+      "gpuCapacity": 0,
+      "networkLatency": 0.4,
+      "networkBandwidth": 20000.0,
+      "description": "涡轮增压紧张容量"
+    },
+    {
+      "nodeId": "steady-balanced",
+      "computePower": 6.0,
+      "cpuCapacity": 350,
+      "memoryCapacity": 700,
+      "gpuCapacity": 0,
+      "networkLatency": 2.0,
+      "networkBandwidth": 6000.0,
+      "description": "稳定平衡容量"
+    },
+    {
+      "nodeId": "bulk-spacious",
+      "computePower": 1.8,
+      "cpuCapacity": 900,
+      "memoryCapacity": 1800,
+      "gpuCapacity": 0,
+      "networkLatency": 15.0,
+      "networkBandwidth": 1200.0,
+      "description": "批量处理宽敞空间"
+    }
+  ],
+  "networkMatrix": {
+    "description": "节点间网络延迟矩阵 (毫秒)",
+    "matrix": [
+      [0, 0.08, 0.15, 0.3],
+      [0.08, 0, 0.4, 0.8],
+      [0.15, 0.4, 0, 2.0],
+      [0.3, 0.8, 2.0, 0]
+    ]
+  }
+}
